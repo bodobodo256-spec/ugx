@@ -166,12 +166,12 @@ export default function Header() {
           <div className="mobile-drawer-inner">
             <div className="mobile-drawer-head">
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <Image src="/logo.png" alt="Logo" width={32} height={32} style={{ borderRadius: '50%', flexShrink: 0 }} />
+                <Image src="/logo.png" alt="Uganda Escorts Hub Logo" width={32} height={32} style={{ borderRadius: '50%', flexShrink: 0 }} />
                 <div className="logo-text" style={{ fontSize: '1.2rem' }}>
                   <span className="logo-ug">Uganda</span>
                   <span className="logo-sb">
-                    <span style={{ color: '#FF2E55', fontStyle: 'italic', marginRight: '3px' }}>Sexy</span>
-                    <span style={{ color: '#FFD600' }}>Babes</span>
+                    <span style={{ color: '#FF2E55', fontStyle: 'italic', marginRight: '3px' }}>Escorts</span>
+                    <span style={{ color: '#FFD600' }}>Hub</span>
                   </span>
                 </div>
               </div>
