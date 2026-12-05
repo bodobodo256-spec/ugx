@@ -5,9 +5,9 @@ import { getBaseUrl } from '@/lib/site';
 
 const FAQS = [
   {
-    question: 'What is Uganda Sexy Babes?',
+    question: 'What is Uganda Escorts Hub?',
     answer:
-      'Uganda Sexy Babes is an adult platform for hookups, casual encounters, and verified escort services across Uganda. Whether you want a no-strings-attached hookup, erotic massage and companionship, or a verified escort in Kampala, Entebbe, or Jinja — we connect you directly with real, verified ladies.',
+      'Uganda Escorts Hub is an adult platform for hookups, casual encounters, and verified escort services across Uganda. Whether you want a no-strings-attached hookup, erotic massage and companionship, or a verified escort in Kampala, Entebbe, or Jinja — we connect you directly with real, verified ladies.',
   },
   {
     question: 'How do I hook up with a babe in Uganda?',
@@ -25,7 +25,7 @@ const FAQS = [
       'Kampala leads with the most listings — especially in Kololo, Ntinda, Makindye, Kawempe, Kasubi, Muyenga, Munyonyo, Nakasero, and Kabalagala. Entebbe, Jinja, Mbarara, Gulu, Arua, and Lira also have active profiles. New babes join daily across all major towns.',
   },
   {
-    question: 'Can I find massage and full-package services on Uganda Sexy Babes?',
+    question: 'Can I find massage and full-package services on Uganda Escorts Hub?',
     answer:
       'Yes. Many listed companions offer massage, companionship, and full-package adult services. Browse the profiles, check their bios, and contact them directly on WhatsApp or phone to arrange your preferred service. Everything is handled privately between you and the companion.',
   },
@@ -94,7 +94,7 @@ export default function SEOContent() {
             marginBottom: '1rem',
           }}
         >
-          Welcome to <strong>Uganda Sexy Babes</strong> — Uganda&apos;s most trusted adult platform for{' '}
+          Welcome to <strong>Uganda Escorts Hub</strong> — Uganda&apos;s most trusted adult platform for{' '}
           <strong>hookups, casual encounters, escort services, and private adult companionship</strong>. Whether
           you want a no-strings-attached hookup in Kampala, a sensual massage in Entebbe, an escort in Jinja,
           or a discreet companion in Mbarara — our verified directory connects you directly with real, hot Ugandan babes
@@ -121,7 +121,7 @@ export default function SEOContent() {
             marginBottom: '1.5rem',
           }}
         >
-          Uganda Sexy Babes is the go-to site for finding <strong>verified escorts in Kampala</strong>,
+          Uganda Escorts Hub is the go-to site for finding <strong>verified escorts in Kampala</strong>,
           affordable hookup girls across all suburbs including Kololo, Ntinda, Makindye, Muyenga, Kawempe,
           Kasubi, and Kisaasi, as well as sugar mummies, massage spas, VIP companions, and independent escorts
           across all major Ugandan towns. Discreet, fast, and 100% real.

@@ -19,12 +19,12 @@ export async function generateMetadata({ params }: ProfilePageProps): Promise<Me
 
   if (!profile) {
     return {
-      title: 'Profile Not Found | Uganda Sexy Babes',
+      title: 'Profile Not Found | Uganda Escorts Hub',
       description: 'The requested model profile could not be found.',
     };
   }
 
-  const title = `${profile.name} (${profile.age}) — ${profile.location}, Uganda | Uganda Sexy Babes`;
+  const title = `${profile.name} (${profile.age}) — ${profile.location}, Uganda | Uganda Escorts Hub`;
   const description = `${profile.name} is a verified ${profile.tier} adult companion in ${profile.location}, ${profile.city}. View photos, videos, and connect directly on WhatsApp & Phone.`;
   const photoUrl = profile.photoUrl || `${baseUrl}/logo.png`;
 
@@ -87,7 +87,7 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
       addressRegion: profile.location,
       addressCountry: 'UG',
     },
-    description: profile.about || `${profile.name} on Uganda Sexy Babes`,
+    description: profile.about || `${profile.name} on Uganda Escorts Hub`,
     url: `${baseUrl}/profile/${profile.slug}`,
   };
 

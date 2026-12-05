@@ -25,16 +25,16 @@ const baseUrl = getBaseUrl();
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: 'Uganda Sexy Babes — #1 Uganda Babes, Escorts & Hookups Directory',
-    template: '%s | Uganda Sexy Babes',
+    default: 'Uganda Escorts Hub — #1 Uganda Babes, Escorts & Hookups Directory',
+    template: '%s | Uganda Escorts Hub',
   },
   description:
-    'Uganda Sexy Babes — Uganda\'s #1 adult platform for Uganda babes, sexy babes Uganda, hookups & verified escort companions in Kampala, Entebbe, Jinja & Mbarara. Real girls, direct WhatsApp. Discreet, 18+.',
+    'Uganda Escorts Hub — Uganda\'s #1 adult platform for Uganda babes, sexy babes Uganda, hookups & verified escort companions in Kampala, Entebbe, Jinja & Mbarara. Real girls, direct WhatsApp. Discreet, 18+.',
   keywords: SITE_CONFIG.keywords,
-  authors: [{ name: 'Uganda Sexy Babes', url: baseUrl }],
-  creator: 'Uganda Sexy Babes',
-  publisher: 'Uganda Sexy Babes',
-  applicationName: 'Uganda Sexy Babes',
+  authors: [{ name: 'Uganda Escorts Hub', url: baseUrl }],
+  creator: 'Uganda Escorts Hub',
+  publisher: 'Uganda Escorts Hub',
+  applicationName: 'Uganda Escorts Hub',
   alternates: {
     canonical: baseUrl,
   },
@@ -50,17 +50,17 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: 'Uganda Sexy Babes | Uganda Babes, Escorts & Hookups',
+    title: 'Uganda Escorts Hub | Uganda Babes, Escorts & Hookups',
     description:
       'Find verified Uganda babes, sexy babes Uganda, escorts, and hookup companions in Kampala, Entebbe, Jinja & across Uganda. Direct WhatsApp contacts. Discreet, 18+.',
     url: baseUrl,
-    siteName: 'Uganda Sexy Babes',
+    siteName: 'Uganda Escorts Hub',
     images: [
       {
         url: `${baseUrl}/logo.png`,
         width: 1018,
         height: 1018,
-        alt: 'Uganda Sexy Babes Logo',
+        alt: 'Uganda Escorts Hub Logo',
       },
     ],
     locale: 'en_UG',
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Uganda Sexy Babes | Uganda Babes & Escorts',
+    title: 'Uganda Escorts Hub | Uganda Babes & Escorts',
     description:
       'Verified Uganda babes, sexy babes Uganda, and hookup companions in Kampala, Entebbe, Jinja & across Uganda. Direct WhatsApp contact. 18+ adults only.',
     images: [`${baseUrl}/logo.png`],
@@ -106,8 +106,8 @@ export default function RootLayout({
   const websiteStructuredData = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'Uganda Sexy Babes',
-    alternateName: 'Uganda Sexy Babes',
+    name: 'Uganda Escorts Hub',
+    alternateName: 'Uganda Escorts Hub',
     url: `${baseUrl}/`,
     potentialAction: {
       '@type': 'SearchAction',
@@ -120,8 +120,8 @@ export default function RootLayout({
   const organizationStructuredData = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'Uganda Sexy Babes',
-    legalName: 'Uganda Sexy Babes',
+    name: 'Uganda Escorts Hub',
+    legalName: 'Uganda Escorts Hub',
     url: `${baseUrl}/`,
     logo: `${baseUrl}/logo.png`,
     image: `${baseUrl}/logo.png`,
@@ -140,9 +140,9 @@ export default function RootLayout({
           name="google-site-verification"
           content="DnvygG6G-4p43JBIRk4YBzoUjvi5QfxkZjPaDSV_LO8"
         />
-        <meta name="application-name" content="Uganda Sexy Babes" />
-        <meta name="apple-mobile-web-app-title" content="Uganda Sexy Babes" />
-        <meta property="og:site_name" content="Uganda Sexy Babes" />
+        <meta name="application-name" content="Uganda Escorts Hub" />
+        <meta name="apple-mobile-web-app-title" content="Uganda Escorts Hub" />
+        <meta property="og:site_name" content="Uganda Escorts Hub" />
 
         {/* Google Favicon Crawler Requirements (48x48 multiple + /favicon.ico) */}
         <link rel="icon" href="/favicon.ico" sizes="any" />

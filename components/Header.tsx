@@ -38,13 +38,13 @@ export default function Header() {
       >
         <div className="header-topbar">
           <div className="header-logo">
-            <Link href="/" title="Uganda Sexy Babes" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', textDecoration: 'none' }}>
-              <Image src="/logo.png" alt="Uganda Sexy Babes Logo" width={38} height={38} style={{ borderRadius: '50%', flexShrink: 0 }} />
+            <Link href="/" title="Uganda Escorts Hub" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', textDecoration: 'none' }}>
+              <Image src="/logo.png" alt="Uganda Escorts Hub Logo" width={38} height={38} style={{ borderRadius: '50%', flexShrink: 0 }} />
               <div className="logo-text">
                 <span className="logo-ug">Uganda</span>
                 <span className="logo-sb">
-                  <span style={{ color: '#FF2E55', fontStyle: 'italic', marginRight: '4px' }}>Sexy</span>
-                  <span style={{ color: '#FFD600' }}>Babes</span>
+                  <span style={{ color: '#FF2E55', fontStyle: 'italic', marginRight: '4px' }}>Escorts</span>
+                  <span style={{ color: '#FFD600' }}>Hub</span>
                 </span>
               </div>
             </Link>
@@ -119,12 +119,12 @@ export default function Header() {
           </button>
           <div className="mobile-logo">
             <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', textDecoration: 'none' }}>
-              <Image src="/logo.png" alt="Uganda Sexy Babes Logo" width={30} height={30} style={{ borderRadius: '50%', flexShrink: 0 }} />
+              <Image src="/logo.png" alt="Uganda Escorts Hub Logo" width={30} height={30} style={{ borderRadius: '50%', flexShrink: 0 }} />
               <div className="logo-text">
                 <span className="logo-ug">Uganda</span>
                 <span className="logo-sb">
-                  <span style={{ color: '#FF2E55', fontStyle: 'italic', marginRight: '3px' }}>Sexy</span>
-                  <span style={{ color: '#FFD600' }}>Babes</span>
+                  <span style={{ color: '#FF2E55', fontStyle: 'italic', marginRight: '3px' }}>Escorts</span>
+                  <span style={{ color: '#FFD600' }}>Hub</span>
                 </span>
               </div>
             </Link>

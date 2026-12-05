@@ -11,7 +11,7 @@ export default function Footer() {
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.5rem' }}>
               <Image
                 src="/logo.png"
-                alt="Uganda Sexy Babes Logo"
+                alt="Uganda Escorts Hub Logo"
                 width={38}
                 height={38}
                 style={{ borderRadius: '50%', flexShrink: 0 }}
@@ -19,8 +19,8 @@ export default function Footer() {
               <div className="logo-text footer-logo" style={{ marginBottom: 0 }}>
                 <span className="logo-ug">Uganda</span>
                 <span className="logo-sb">
-                  <span style={{ color: '#FF2E55', fontStyle: 'italic', marginRight: '4px' }}>Sexy</span>
-                  <span style={{ color: '#FFD600' }}>Babes</span>
+                  <span style={{ color: '#FF2E55', fontStyle: 'italic', marginRight: '4px' }}>Escorts</span>
+                  <span style={{ color: '#FFD600' }}>Hub</span>
                 </span>
               </div>
             </div>
@@ -93,7 +93,7 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <p className="footer-copy">
-            &copy; {new Date().getFullYear()} Uganda Sexy Babes. All rights reserved<Link href="/admin" style={{ color: 'inherit', textDecoration: 'none', cursor: 'default' }} title="">.</Link>
+            &copy; {new Date().getFullYear()} Uganda Escorts Hub. All rights reserved<Link href="/admin" style={{ color: 'inherit', textDecoration: 'none', cursor: 'default' }} title="">.</Link>
           </p>
           <div className="footer-legal">
             <Link href="/">Privacy Policy</Link>

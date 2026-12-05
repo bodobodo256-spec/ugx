@@ -101,8 +101,8 @@ export default function HomeContent({ profiles, initialCity = '' }: HomeContentP
             <section className="profiles-hero profiles-hero--compact" aria-labelledby="hero-title" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
               <h1 className="hero-title hero-title--uganda" id="hero-title">
                 <span className="brand-word brand-uganda">Uganda</span>
-                <span className="brand-word brand-sexy">Sexy</span>
-                <span className="brand-word brand-babes">Babes</span>
+                <span className="brand-word brand-sexy">Escorts</span>
+                <span className="brand-word brand-babes">Hub</span>
               </h1>
               <h2 style={{ fontSize: '0.95rem', fontWeight: 600, color: 'var(--gray-4, #b0b0b0)', textAlign: 'center', marginTop: '0.5rem', marginBottom: '0.75rem', letterSpacing: '0.02em' }}>
                 Uganda&apos;s #1 Directory for <strong style={{ color: '#FFD600' }}>Uganda Babes</strong>, <strong style={{ color: '#FF2E55' }}>Sexy Babes Uganda</strong> &amp; <strong style={{ color: '#FFF' }}>Kampala Escorts</strong>
@@ -308,9 +308,9 @@ export default function HomeContent({ profiles, initialCity = '' }: HomeContentP
             {/* ══ ABOUT SECTION ══ */}
             <section className="about-section" id="about">
               <div className="about-inner">
-                <h2>About Uganda Sexy Babes</h2>
+                <h2>About Uganda Escorts Hub</h2>
                 <p>
-                  Uganda Sexy Babes is Uganda&apos;s #1 adult platform for <strong>hookups, casual encounters, escort services, and private adult companionship</strong>. Whether you&apos;re in Kampala, Entebbe, Jinja, Mbarara or any major town across Uganda — find a verified babe ready to meet, hookup, and have a good time.
+                  Uganda Escorts Hub is Uganda&apos;s #1 adult platform for <strong>hookups, casual encounters, escort services, and private adult companionship</strong>. Whether you&apos;re in Kampala, Entebbe, Jinja, Mbarara or any major town across Uganda — find a verified babe ready to meet, hookup, and have a good time.
                 </p>
                 <p>
                   All profiles are manually reviewed and verified. Every listed companion is 18+, voluntarily registered, and provides <strong>real photos and direct WhatsApp or phone contact</strong>. No fake ads, no scam agencies. Browse, pick a babe you like, and connect directly for hookups, massage, full-package services, escort appointments, and unforgettable adult entertainment.

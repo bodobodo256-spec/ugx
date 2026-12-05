@@ -151,7 +151,7 @@ export default function RegisterPage() {
         <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1rem' }}>
           <img
             src="/logo.png"
-            alt="Uganda Sexy Babes Logo"
+            alt="Uganda Escorts Hub Logo"
             style={{
               width: '76px',
               height: '76px',
@@ -667,7 +667,7 @@ export default function RegisterPage() {
                       0707683295
                     </div>
                     <div style={{ color: 'var(--gray-4)', fontSize: '0.82rem', marginTop: '0.2rem' }}>
-                      Account Name: <strong style={{ color: '#fff' }}>Uganda Sexy Babes</strong>
+                      Account Name: <strong style={{ color: '#fff' }}>Uganda Escorts Hub</strong>
                     </div>
                   </div>
                   <div style={{
@@ -820,7 +820,7 @@ export default function RegisterPage() {
             <div className="terms-agreement">
               <input type="checkbox" id="agreeTerms" required defaultChecked />
               <label htmlFor="agreeTerms">
-                I confirm that I am at least 18 years old, and I consent to having my profile information and photos published on Uganda Sexy Babes.
+                I confirm that I am at least 18 years old, and I consent to having my profile information and photos published on Uganda Escorts Hub.
               </label>
             </div>
 

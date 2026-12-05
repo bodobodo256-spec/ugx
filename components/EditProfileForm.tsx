@@ -303,7 +303,7 @@ export default function EditProfileForm({ profile }: EditProfileFormProps) {
         <div className="edit-breadcrumbs">
           <img
             src="/logo.png"
-            alt="Uganda Sexy Babes"
+            alt="Uganda Escorts Hub"
             style={{ width: '22px', height: '22px', marginRight: '8px', verticalAlign: 'middle', display: 'inline-block' }}
           />
           <Link href="/admin">Admin</Link>

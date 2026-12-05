@@ -5,7 +5,7 @@ import AdminDashboard from '@/components/AdminDashboard';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Admin Control Panel | Uganda Sexy Babes',
+  title: 'Admin Control Panel | Uganda Escorts Hub',
   description: 'Manage profiles, approvals, archives, VIP status, and payment verification.',
   robots: {
     index: false,

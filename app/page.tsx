@@ -8,7 +8,7 @@ export default async function Home() {
   const profiles = await getProfiles();
 
   return (
-    <Suspense fallback={<div style={{ minHeight: '50vh', padding: '2rem', textAlign: 'center', color: '#FFD600' }}>Loading Uganda Sexy Babes…</div>}>
+    <Suspense fallback={<div style={{ minHeight: '50vh', padding: '2rem', textAlign: 'center', color: '#FFD600' }}>Loading Uganda Escorts Hub…</div>}>
       <HomeContent profiles={profiles} />
     </Suspense>
   );

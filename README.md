@@ -1,4 +1,4 @@
-# Uganda Sexy Babes (Next.js App)
+# Uganda Escorts Hub (Next.js App)
 
 A modern, high-performance Next.js application for Uganda's premier verified adult hookup and escort directory.
 

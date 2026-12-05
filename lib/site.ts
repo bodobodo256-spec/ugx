@@ -1,8 +1,8 @@
 export const SITE_CONFIG = {
-  name: 'Uganda Sexy Babes',
+  name: 'Uganda Escorts Hub',
   tagline: "Uganda's #1 Adult Hookup & Escorts Platform",
   description:
-    'Uganda Sexy Babes — the #1 adult platform for hookups, casual encounters, and verified escort companions in Kampala, Entebbe, Jinja, Mbarara and across Uganda. Real girls, direct WhatsApp contact. Discreet, fast, 18+.',
+    'Uganda Escorts Hub — the #1 adult platform for hookups, casual encounters, and verified escort companions in Kampala, Entebbe, Jinja, Mbarara and across Uganda. Real girls, direct WhatsApp contact. Discreet, fast, 18+.',
   url: process.env.NEXT_PUBLIC_SITE_URL || 'https://ugandasexybabes.afrozex.com',
   keywords: [
     // ── Core Directory Terms ──────────────────────────────────────────────────

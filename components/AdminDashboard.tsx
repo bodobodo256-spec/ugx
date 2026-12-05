@@ -99,7 +99,7 @@ export default function AdminDashboard({ initialProfiles }: AdminDashboardProps)
           localStorage.setItem('ug_admin_auth', 'true');
           localStorage.setItem('ug_admin_key', passkeyInput.trim());
         }
-        showToast('Welcome to Uganda Sexy Babes Admin Portal!');
+        showToast('Welcome to Uganda Escorts Hub Admin Portal!');
       } else {
         setAuthError(data.error || 'Incorrect admin passkey. Please try again.');
       }
@@ -323,7 +323,7 @@ export default function AdminDashboard({ initialProfiles }: AdminDashboardProps)
           <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
             <img
               src="/logo.png"
-              alt="Uganda Sexy Babes Logo"
+              alt="Uganda Escorts Hub Logo"
               style={{
                 width: '70px',
                 height: '70px',
@@ -333,8 +333,8 @@ export default function AdminDashboard({ initialProfiles }: AdminDashboardProps)
             />
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.8rem' }}>
               <span style={{ fontSize: '1.8rem', fontWeight: 900, color: '#fff' }}>Uganda</span>
-              <span style={{ fontSize: '1.8rem', fontWeight: 900, color: '#FF2E55', fontStyle: 'italic' }}>Sexy</span>
-              <span style={{ fontSize: '1.8rem', fontWeight: 900, color: '#FFD600' }}>Babes</span>
+              <span style={{ fontSize: '1.8rem', fontWeight: 900, color: '#FF2E55', fontStyle: 'italic' }}>Escorts</span>
+              <span style={{ fontSize: '1.8rem', fontWeight: 900, color: '#FFD600' }}>Hub</span>
             </div>
             <div className="uganda-tri-bar" style={{ justifyContent: 'center', margin: '0.4rem auto 0.8rem' }}>
               <span className="bar-stripe bar-black"></span>
@@ -392,7 +392,7 @@ export default function AdminDashboard({ initialProfiles }: AdminDashboardProps)
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
               <img
                 src="/logo.png"
-                alt="Uganda Sexy Babes Logo"
+                alt="Uganda Escorts Hub Logo"
                 style={{
                   width: '46px',
                   height: '46px',
@@ -402,7 +402,7 @@ export default function AdminDashboard({ initialProfiles }: AdminDashboardProps)
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
                   <h1 className="admin-title">
-                    <span style={{ color: '#FFD600' }}>Uganda Sexy Babes</span>
+                    <span style={{ color: '#FFD600' }}>Uganda Escorts Hub</span>
                     <span style={{ fontSize: '1rem', color: '#888' }}>/</span>
                     <span style={{ fontSize: '1.1rem' }}>Admin Dashboard</span>
                   </h1>

@@ -45,7 +45,7 @@ export default function ProfileDetailView({ profile, relatedProfiles }: ProfileD
   const isPremium = Boolean(profile.isPremium || profile.tier === 'Premium');
 
   const waGreeting = encodeURIComponent(
-    `Hello ${profile.name}, I saw your verified profile on Uganda Sexy Babes and I would love to connect with you.`
+    `Hello ${profile.name}, I saw your verified profile on Uganda Escorts Hub and I would love to connect with you.`
   );
 
   // Share state
@@ -60,8 +60,8 @@ export default function ProfileDetailView({ profile, relatedProfiles }: ProfileD
     return `https://ugandasexybabes.afrozex.com/profile/${profile.slug || profile.id}`;
   };
 
-  const shareTitle = `${profile.name} (${profile.age}) — ${profile.location}, Uganda | Uganda Sexy Babes`;
-  const shareText = `Check out ${profile.name}'s verified profile on Uganda Sexy Babes 🔥`;
+  const shareTitle = `${profile.name} (${profile.age}) — ${profile.location}, Uganda | Uganda Escorts Hub`;
+  const shareText = `Check out ${profile.name}'s verified profile on Uganda Escorts Hub 🔥`;
 
   const showShareToast = (msg: string) => {
     setShareToast(msg);
@@ -392,7 +392,7 @@ export default function ProfileDetailView({ profile, relatedProfiles }: ProfileD
           <div>
             <strong>Discreet &amp; Safe Encounters Guarantee</strong>
             <p>
-              Uganda Sexy Babes is a verified directory for consensual adult hookups, escorts, and private companions in Uganda. Always verify details beforehand, respect each model's boundaries, and practice safe, responsible encounters.
+              Uganda Escorts Hub is a verified directory for consensual adult hookups, escorts, and private companions in Uganda. Always verify details beforehand, respect each model's boundaries, and practice safe, responsible encounters.
             </p>
           </div>
         </div>

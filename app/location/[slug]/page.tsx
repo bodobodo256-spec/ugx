@@ -23,13 +23,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!location) {
     return {
-      title: 'Location Not Found | Uganda Sexy Babes',
+      title: 'Location Not Found | Uganda Escorts Hub',
     };
   }
 
   const baseUrl = getBaseUrl();
   const pageUrl = `${baseUrl}/location/${location.slug}`;
-  const title = `${location.name} Escorts, Hookup Girls & Babes | Uganda Sexy Babes`;
+  const title = `${location.name} Escorts, Hookup Girls & Babes | Uganda Escorts Hub`;
   const description = `Find verified escorts, hookup girls, and adult companions in ${location.name}, Uganda. Browse real photos, get direct WhatsApp & phone numbers. Book a hookup or escort companion in ${location.name} today. Discreet, 18+.`;
 
   return {
@@ -57,13 +57,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description,
       url: pageUrl,
       type: 'website',
-      siteName: 'Uganda Sexy Babes',
+      siteName: 'Uganda Escorts Hub',
       images: [
         {
           url: `${baseUrl}/logo.png`,
           width: 800,
           height: 800,
-          alt: `${location.name} Babes on Uganda Sexy Babes`,
+          alt: `${location.name} Babes on Uganda Escorts Hub`,
         },
       ],
     },
