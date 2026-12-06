@@ -10,6 +10,35 @@ export default function Header() {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [isScrolled, setIsScrolled] = useState(false);
+  const [activeNav, setActiveNav] = useState<'home' | 'vip' | 'spa' | 'faq' | ''>('home');
+
+  useEffect(() => {
+    const syncActiveNav = () => {
+      if (pathname !== '/') {
+        setActiveNav('');
+        return;
+      }
+      const params = new URLSearchParams(window.location.search);
+      const hash = window.location.hash;
+      if (params.get('filter') === 'spa') {
+        setActiveNav('spa');
+      } else if (hash === '#vip-section') {
+        setActiveNav('vip');
+      } else if (hash === '#faq') {
+        setActiveNav('faq');
+      } else {
+        setActiveNav('home');
+      }
+    };
+
+    syncActiveNav();
+    window.addEventListener('hashchange', syncActiveNav);
+    window.addEventListener('popstate', syncActiveNav);
+    return () => {
+      window.removeEventListener('hashchange', syncActiveNav);
+      window.removeEventListener('popstate', syncActiveNav);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -186,22 +215,50 @@ export default function Header() {
             </div>
             <ul className="mobile-drawer-links">
               <li>
-                <Link href="/" onClick={() => setIsDrawerOpen(false)}>
+                <Link
+                  href="/"
+                  className={activeNav === 'home' ? 'active' : undefined}
+                  onClick={() => {
+                    setActiveNav('home');
+                    setIsDrawerOpen(false);
+                  }}
+                >
                   <span>🏠</span> Home
                 </Link>
               </li>
               <li>
-                <Link href="/#vip-section" onClick={() => setIsDrawerOpen(false)}>
+                <Link
+                  href="/#vip-section"
+                  className={activeNav === 'vip' ? 'active' : undefined}
+                  onClick={() => {
+                    setActiveNav('vip');
+                    setIsDrawerOpen(false);
+                  }}
+                >
                   <span>⭐</span> VIP Escorts
                 </Link>
               </li>
               <li>
-                <Link href="/?filter=spa" onClick={() => setIsDrawerOpen(false)}>
+                <Link
+                  href="/?filter=spa"
+                  className={activeNav === 'spa' ? 'active' : undefined}
+                  onClick={() => {
+                    setActiveNav('spa');
+                    setIsDrawerOpen(false);
+                  }}
+                >
                   <span>💆</span> Spas
                 </Link>
               </li>
               <li>
-                <Link href="/#faq" onClick={() => setIsDrawerOpen(false)}>
+                <Link
+                  href="/#faq"
+                  className={activeNav === 'faq' ? 'active' : undefined}
+                  onClick={() => {
+                    setActiveNav('faq');
+                    setIsDrawerOpen(false);
+                  }}
+                >
                   <span>❓</span> FAQ
                 </Link>
               </li>

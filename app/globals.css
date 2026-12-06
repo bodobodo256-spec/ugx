@@ -357,15 +357,25 @@ button { cursor: pointer; font-family: var(--font); }
 
 .mobile-drawer-links { padding: 0.75rem 0; }
 .mobile-drawer-links li > a {
-  display: flex; align-items: center; gap: 0.6rem;
-  padding: 0.65rem 1.2rem;
+  display: flex; align-items: center; gap: 0.65rem;
+  padding: 0.72rem 1rem;
+  margin: 0.22rem 0.85rem;
+  border-radius: 9px;
   color: var(--gray-5);
   font-size: 0.9rem;
+  font-weight: 600;
   transition: all var(--transition);
 }
 .mobile-drawer-links li > a:hover {
   background: var(--yellow-dim);
   color: var(--yellow);
+}
+.mobile-drawer-links li > a.active,
+.mobile-drawer-links li > a:active:not(.drawer-telegram-btn) {
+  background: var(--yellow);
+  color: var(--black);
+  font-weight: 800;
+  box-shadow: 0 4px 14px rgba(255, 214, 0, 0.28);
 }
 .drawer-section-label {
   font-size: 0.7rem;
@@ -785,10 +795,15 @@ button { cursor: pointer; font-family: var(--font); }
   border-color: rgba(255, 214, 0, 0.25);
 }
 .sidebar-nav-btn.active {
-  background: rgba(255, 214, 0, 0.14);
-  color: var(--yellow);
-  border-color: rgba(255, 214, 0, 0.45);
-  font-weight: 700;
+  background: var(--yellow);
+  color: var(--black);
+  border-color: var(--yellow);
+  font-weight: 800;
+  box-shadow: 0 4px 14px rgba(255, 214, 0, 0.28);
+}
+.sidebar-nav-btn.active:hover {
+  background: var(--yellow-light);
+  color: var(--black);
 }
 
 .sidebar-telegram-btn {

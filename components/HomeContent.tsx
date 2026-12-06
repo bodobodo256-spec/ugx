@@ -46,24 +46,35 @@ export default function HomeContent({ profiles, initialCity = '' }: HomeContentP
   const searchParams = useSearchParams();
   const [selectedCity, setSelectedCity] = useState(initialCity);
   const [searchQuery, setSearchQuery] = useState(() => searchParams.get('search') ?? '');
-  const [activeNavFilter, setActiveNavFilter] = useState<'all' | 'vip' | 'spa'>(() =>
+  const [activeNavFilter, setActiveNavFilter] = useState<'all' | 'vip' | 'spa' | 'faq'>(() =>
     searchParams.get('filter') === 'spa' ? 'spa' : 'all'
   );
   const [visibleStandardCount, setVisibleStandardCount] = useState(4);
 
   useEffect(() => {
-    const qSearch = searchParams.get('search');
-    const qFilter = searchParams.get('filter');
-    if (qSearch !== null) {
-      setSearchQuery(qSearch);
-    }
-    if (qFilter === 'spa') {
-      setActiveNavFilter('spa');
-    } else if (qFilter === 'vip') {
-      setActiveNavFilter('vip');
-    } else if (!qSearch && qFilter === null) {
-      setActiveNavFilter('all');
-    }
+    const syncState = () => {
+      const qSearch = searchParams.get('search');
+      const qFilter = searchParams.get('filter');
+      const hash = typeof window !== 'undefined' ? window.location.hash : '';
+
+      if (qSearch !== null) {
+        setSearchQuery(qSearch);
+      }
+
+      if (qFilter === 'spa') {
+        setActiveNavFilter('spa');
+      } else if (qFilter === 'vip' || hash === '#vip-section') {
+        setActiveNavFilter('vip');
+      } else if (hash === '#faq') {
+        setActiveNavFilter('faq');
+      } else if (!qSearch && qFilter === null) {
+        setActiveNavFilter('all');
+      }
+    };
+
+    syncState();
+    window.addEventListener('hashchange', syncState);
+    return () => window.removeEventListener('hashchange', syncState);
   }, [searchParams]);
 
   // Track the current time-slot so the component re-renders when the slot rolls over
@@ -147,6 +158,9 @@ export default function HomeContent({ profiles, initialCity = '' }: HomeContentP
                       setActiveNavFilter('all');
                       setSelectedCity('');
                       setSearchQuery('');
+                      if (typeof window !== 'undefined' && (window.location.hash || window.location.search)) {
+                        window.history.replaceState(null, '', '/');
+                      }
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
                   >
@@ -175,7 +189,11 @@ export default function HomeContent({ profiles, initialCity = '' }: HomeContentP
                     <span>Spas</span>
                   </button>
 
-                  <a href="#faq" className="sidebar-nav-btn">
+                  <a
+                    href="#faq"
+                    className={`sidebar-nav-btn ${activeNavFilter === 'faq' ? 'active' : ''}`}
+                    onClick={() => setActiveNavFilter('faq')}
+                  >
                     <span>❓</span>
                     <span>FAQ</span>
                   </a>
