@@ -24,6 +24,7 @@
     }
   ],
   "vars": {
+    "NEXT_PUBLIC_SITE_URL": "https://ugandaescortshub.com",
     "R2_PUBLIC_ID": "PLACEHOLDER_REPLACE_WITH_R2_ACCOUNT_HASH"
   }
 }

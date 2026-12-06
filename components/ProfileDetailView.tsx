@@ -57,7 +57,7 @@ export default function ProfileDetailView({ profile, relatedProfiles }: ProfileD
     if (typeof window !== 'undefined') {
       return window.location.href;
     }
-    return `https://ugandasexybabes.afrozex.com/profile/${profile.slug || profile.id}`;
+    return `https://ugandaescortshub.com/profile/${profile.slug || profile.id}`;
   };
 
   const shareTitle = `${profile.name} (${profile.age}) — ${profile.location}, Uganda | Uganda Escorts Hub`;

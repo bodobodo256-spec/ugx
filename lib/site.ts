@@ -3,7 +3,7 @@ export const SITE_CONFIG = {
   tagline: "Uganda's #1 Adult Hookup & Escorts Platform",
   description:
     'Uganda Escorts Hub — the #1 adult platform for hookups, casual encounters, and verified escort companions in Kampala, Entebbe, Jinja, Mbarara and across Uganda. Real girls, direct WhatsApp contact. Discreet, fast, 18+.',
-  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://ugandasexybabes.afrozex.com',
+  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://ugandaescortshub.com',
   keywords: [
     // ── Core Directory Terms ──────────────────────────────────────────────────
     'uganda escorts',
@@ -168,7 +168,7 @@ export function getBaseUrl(): string {
   if (process.env.NEXT_PUBLIC_SITE_URL) {
     return process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, '');
   }
-  return 'https://ugandasexybabes.afrozex.com';
+  return 'https://ugandaescortshub.com';
 }
 
 export function normalizeWhatsappNumber(phone: string): string {
