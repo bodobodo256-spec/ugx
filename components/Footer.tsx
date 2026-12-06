@@ -38,10 +38,11 @@ export default function Footer() {
             <div className="footer-col">
               <h4>Top Cities</h4>
               <ul>
-                <li><Link href="/location/kampala">Kampala</Link></li>
-                <li><Link href="/location/entebbe">Entebbe</Link></li>
-                <li><Link href="/location/jinja">Jinja</Link></li>
-                <li><Link href="/location/mbarara">Mbarara</Link></li>
+                <li><Link href="/locations">All Locations</Link></li>
+                <li><Link href="/location/kampala">Kampala Escorts</Link></li>
+                <li><Link href="/location/entebbe">Entebbe Escorts</Link></li>
+                <li><Link href="/location/jinja">Jinja Escorts</Link></li>
+                <li><Link href="/location/mbarara">Mbarara Escorts</Link></li>
               </ul>
             </div>
             <div className="footer-col">

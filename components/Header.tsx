@@ -127,7 +127,7 @@ export default function Header() {
             <li><Link href="/#vip-section" className="nav-link">VIP Babes</Link></li>
             <li><Link href="/#all-section" className="nav-link">All Babes</Link></li>
             <li><Link href="/#about" className="nav-link">About</Link></li>
-            <li><Link href="/#locations" className="nav-link">Locations</Link></li>
+            <li><Link href="/locations" className={`nav-link ${pathname === '/locations' || pathname.startsWith('/location/') ? 'active' : ''}`}>Locations</Link></li>
           </ul>
         </nav>
       </header>
@@ -248,6 +248,17 @@ export default function Header() {
                   }}
                 >
                   <span>💆</span> Spas
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/locations"
+                  className={pathname === '/locations' || pathname.startsWith('/location/') ? 'active' : undefined}
+                  onClick={() => {
+                    setIsDrawerOpen(false);
+                  }}
+                >
+                  <span>📍</span> Locations
                 </Link>
               </li>
               <li>

@@ -29,25 +29,25 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const baseUrl = getBaseUrl();
   const pageUrl = `${baseUrl}/location/${location.slug}`;
-  const title = `${location.name} Escorts, Hookup Girls & Babes | Uganda Escorts Hub`;
-  const description = `Find verified escorts, hookup girls, and adult companions in ${location.name}, Uganda. Browse real photos, get direct WhatsApp & phone numbers. Book a hookup or escort companion in ${location.name} today. Discreet, 18+.`;
+  const title = `Escorts in ${location.name}, Uganda | ${location.name} Escorts Near Me`;
+  const description = `Find escorts in ${location.name}, Uganda. Browse verified ${location.name} escorts, Ugandan escorts, and hookup girls near you with real photos and direct WhatsApp or phone contact. Discreet, fast, 18+.`;
 
   return {
     title,
     description,
     keywords: [
       `${location.name} escorts`,
-      `${location.name} hookup`,
-      `${location.name} babes`,
-      `${location.name} adult companions`,
+      `escorts in ${location.name}`,
+      `escorts in ${location.name} Uganda`,
+      `${location.name} Uganda escorts`,
+      `Ugandan escorts in ${location.name}`,
+      `escorts near me ${location.name}`,
+      `escorts near me`,
       `hookup girls in ${location.name}`,
-      `casual encounters ${location.name}`,
       `call girls ${location.name}`,
       `sexy girls ${location.name}`,
       `verified escorts ${location.name}`,
       `${location.name} adult companions`,
-      `${location.name} Uganda escorts`,
-      `meet and fuck ${location.name}`,
     ],
     alternates: {
       canonical: pageUrl,
@@ -63,7 +63,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
           url: `${baseUrl}/logo.png`,
           width: 800,
           height: 800,
-          alt: `${location.name} Babes on Uganda Escorts Hub`,
+          alt: `Escorts in ${location.name}, Uganda - Uganda Escorts Hub`,
         },
       ],
     },
@@ -71,6 +71,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       card: 'summary_large_image',
       title,
       description,
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+        'max-video-preview': -1,
+      },
     },
   };
 }
@@ -114,13 +125,13 @@ export default async function LocationPage({ params }: PageProps) {
       {
         '@type': 'ListItem',
         position: 2,
-        name: 'Uganda',
-        item: baseUrl,
+        name: 'Locations',
+        item: `${baseUrl}/locations`,
       },
       {
         '@type': 'ListItem',
         position: 3,
-        name: `${location.name} Babes`,
+        name: `Escorts in ${location.name}`,
         item: pageUrl,
       },
     ],
@@ -130,8 +141,8 @@ export default async function LocationPage({ params }: PageProps) {
   const collectionSchema = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: `${location.name} Babes & Escort Companions`,
-    description: `Verified profiles and escort companions in ${location.name}, Uganda.`,
+    name: `Escorts in ${location.name}, Uganda`,
+    description: `Verified ${location.name} escorts, Ugandan escorts, and hookup girls in ${location.name}, Uganda. Find escorts near you and contact them directly.`,
     url: pageUrl,
     numberOfItems: cityProfiles.length,
   };
@@ -158,10 +169,15 @@ export default async function LocationPage({ params }: PageProps) {
             display: 'flex',
             alignItems: 'center',
             gap: '0.5rem',
+            flexWrap: 'wrap',
           }}
         >
           <Link href="/" style={{ color: '#FFD600', textDecoration: 'none' }}>
             Home
+          </Link>
+          <span>/</span>
+          <Link href="/locations" style={{ color: '#FFD600', textDecoration: 'none' }}>
+            Locations
           </Link>
           <span>/</span>
           <span style={{ color: '#FFF' }}>{location.name}</span>
@@ -187,8 +203,7 @@ export default async function LocationPage({ params }: PageProps) {
               marginBottom: '0.75rem',
             }}
           >
-            Verified Escorts &amp; Hookup Girls in{' '}
-            <span style={{ color: '#FFD600' }}>{location.name}</span>, Uganda
+            Escorts in <span style={{ color: '#FFD600' }}>{location.name}</span>, Uganda
           </h1>
           <p
             style={{
@@ -199,8 +214,8 @@ export default async function LocationPage({ params }: PageProps) {
               fontSize: '0.95rem',
             }}
           >
-            Looking for a <strong>hookup, escort companion, sensual massage, or adult entertainment</strong> in {location.name}?
-            Browse verified profiles with real photos and connect directly via WhatsApp or phone. Fast, discreet, 18+ only.
+            Looking for <strong>escorts in {location.name}</strong> or <strong>escorts near you</strong>? Browse verified{' '}
+            <strong>{location.name} escorts</strong> and Ugandan escorts with real photos. Contact companions directly via WhatsApp or phone for discreet, fast adult meetups in {location.name}, Uganda (18+ only).
           </p>
 
           <div
@@ -319,8 +334,11 @@ export default async function LocationPage({ params }: PageProps) {
           }}
         >
           <h2 style={{ fontSize: '1.15rem', color: '#FFF', marginBottom: '1rem', fontWeight: 700 }}>
-            Find Babes in Other Cities Across Uganda
+            Find Escorts Near You in Other Uganda Locations
           </h2>
+          <p style={{ color: 'var(--gray-4, #999)', fontSize: '0.88rem', marginBottom: '1rem', lineHeight: 1.6 }}>
+            Browse more <Link href="/locations" style={{ color: '#FFD600', textDecoration: 'underline' }}>escorts by location</Link> across Uganda, including Kampala escorts, Entebbe escorts, Jinja escorts, and more.
+          </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
             {LOCATIONS.filter((l) => l.slug !== location.slug).map((loc) => (
               <Link
@@ -337,7 +355,7 @@ export default async function LocationPage({ params }: PageProps) {
                   textDecoration: 'none',
                 }}
               >
-                {loc.name}
+                {loc.name} Escorts
               </Link>
             ))}
           </div>

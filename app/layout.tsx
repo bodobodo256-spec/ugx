@@ -25,11 +25,11 @@ const baseUrl = getBaseUrl();
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: 'Uganda Escorts Hub — #1 Uganda Babes, Escorts & Hookups Directory',
+    default: 'Kampala Escorts & Uganda Escorts | Escorts Near Me | Uganda Escorts Hub',
     template: '%s | Uganda Escorts Hub',
   },
   description:
-    'Uganda Escorts Hub — Uganda\'s #1 adult platform for Uganda babes, sexy babes Uganda, hookups & verified escort companions in Kampala, Entebbe, Jinja & Mbarara. Real girls, direct WhatsApp. Discreet, 18+.',
+    'Find Kampala escorts, Uganda escorts, and verified Ugandan escorts near you. Browse escorts in Kampala and across Uganda including Entebbe, Jinja, Mbarara and Wakiso. Real profiles, direct WhatsApp contact, discreet 18+.',
   keywords: SITE_CONFIG.keywords,
   authors: [{ name: 'Uganda Escorts Hub', url: baseUrl }],
   creator: 'Uganda Escorts Hub',
@@ -50,9 +50,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: 'Uganda Escorts Hub | Uganda Babes, Escorts & Hookups',
+    title: 'Kampala Escorts & Uganda Escorts | Uganda Escorts Hub',
     description:
-      'Find verified Uganda babes, sexy babes Uganda, escorts, and hookup companions in Kampala, Entebbe, Jinja & across Uganda. Direct WhatsApp contacts. Discreet, 18+.',
+      'Find Kampala escorts, Uganda escorts, and Ugandan escorts near you. Browse escorts in Kampala and across Uganda with real profiles and direct WhatsApp contact.',
     url: baseUrl,
     siteName: 'Uganda Escorts Hub',
     images: [
@@ -68,9 +68,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Uganda Escorts Hub | Uganda Babes & Escorts',
+    title: 'Kampala Escorts & Uganda Escorts | Uganda Escorts Hub',
     description:
-      'Verified Uganda babes, sexy babes Uganda, and hookup companions in Kampala, Entebbe, Jinja & across Uganda. Direct WhatsApp contact. 18+ adults only.',
+      'Find Kampala escorts, Uganda escorts, and escorts near you in Uganda. Browse verified profiles in Kampala, Entebbe, Jinja and more.',
     images: [`${baseUrl}/logo.png`],
   },
   icons: {

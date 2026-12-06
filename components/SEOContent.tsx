@@ -10,6 +10,11 @@ const FAQS = [
       'Uganda Escorts Hub is an adult platform for hookups, casual encounters, and verified escort services across Uganda. Whether you want a no-strings-attached hookup, erotic massage and companionship, or a verified escort in Kampala, Entebbe, or Jinja — we connect you directly with real, verified ladies.',
   },
   {
+    question: 'How do I find Kampala escorts or escorts near me in Uganda?',
+    answer:
+      'Use the Locations page to browse escorts by city, or search profiles on the homepage. If you are looking for Kampala escorts, escorts in Kampala, or escorts near you in areas like Kololo, Ntinda, Muyenga, Entebbe, Jinja, or Mbarara, open the matching location page to see available verified Ugandan escorts and contact them directly on WhatsApp or phone.',
+  },
+  {
     question: 'How do I hook up with a babe in Uganda?',
     answer:
       'Simple — browse verified profiles, pick a babe in your city, tap the Call or WhatsApp button and connect immediately. All ladies listed have confirmed phone numbers and are ready to meet. No agencies, no middlemen. Just direct, discreet hookups.',
@@ -94,10 +99,10 @@ export default function SEOContent() {
             marginBottom: '1rem',
           }}
         >
-          Welcome to <strong>Uganda Escorts Hub</strong> — Uganda&apos;s most trusted adult platform for{' '}
-          <strong>hookups, casual encounters, escort services, and private adult companionship</strong>. Whether
-          you want a no-strings-attached hookup in Kampala, a sensual massage in Entebbe, an escort in Jinja,
-          or a discreet companion in Mbarara — our verified directory connects you directly with real, hot Ugandan babes
+          Welcome to <strong>Uganda Escorts Hub</strong> — Uganda&apos;s most trusted directory for{' '}
+          <strong>Kampala escorts</strong>, <strong>Uganda escorts</strong>, and <strong>Ugandan escorts</strong>. Whether
+          you want <strong>escorts in Kampala</strong>, <strong>escorts in Uganda</strong>, or <strong>escorts near me</strong> in Entebbe, Jinja,
+          Mbarara, Wakiso and beyond — our verified directory connects you directly with real companions
           who are ready to meet.
         </p>
         <p
@@ -121,10 +126,11 @@ export default function SEOContent() {
             marginBottom: '1.5rem',
           }}
         >
-          Uganda Escorts Hub is the go-to site for finding <strong>verified escorts in Kampala</strong>,
-          affordable hookup girls across all suburbs including Kololo, Ntinda, Makindye, Muyenga, Kawempe,
-          Kasubi, and Kisaasi, as well as sugar mummies, massage spas, VIP companions, and independent escorts
-          across all major Ugandan towns. Discreet, fast, and 100% real.
+          Uganda Escorts Hub is the go-to site for finding <strong>verified escorts in Kampala</strong> and{' '}
+          <strong>escorts near you</strong> across Uganda. Browse by suburb or city including Kololo, Ntinda, Makindye, Muyenga, Kawempe,
+          Kasubi, Kisaasi, Entebbe, and Jinja. Use the{' '}
+          <Link href="/locations" style={{ color: '#FFD600', textDecoration: 'underline' }}>locations page</Link>{' '}
+          to quickly find <strong>Ugandan escorts</strong> by area. Discreet, fast, and 100% real.
         </p>
 
         {/* City Navigation Tags */}
@@ -137,8 +143,12 @@ export default function SEOContent() {
             marginBottom: '0.75rem',
           }}
         >
-          📍 Explore Babes by Ugandan City
+          📍 Escorts by Location in Uganda
         </h3>
+        <p style={{ color: 'var(--gray-4, #b0b0b0)', fontSize: '0.86rem', marginBottom: '0.85rem', lineHeight: 1.6 }}>
+          Looking for <strong>escorts near me</strong>? Open a city page below or view{' '}
+          <Link href="/locations" style={{ color: '#FFD600', textDecoration: 'underline', fontWeight: 600 }}>all Uganda escort locations</Link>.
+        </p>
         <div
           style={{
             display: 'flex',
@@ -240,8 +250,14 @@ export default function SEOContent() {
           }}
         >
           {[
-            'Uganda Escorts',
             'Kampala Escorts',
+            'Uganda Escorts',
+            'Escorts in Uganda',
+            'Escorts in Kampala',
+            'Ugandan Escorts',
+            'Escorts Near Me',
+            'Escorts Near Me Kampala',
+            'Escorts Near Me Uganda',
             'Verified Escorts UG',
             'Sexy Babes Uganda',
             'Hot Ugandan Girls',

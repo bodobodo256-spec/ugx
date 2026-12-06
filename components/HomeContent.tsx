@@ -141,8 +141,14 @@ export default function HomeContent({ profiles, initialCity = '' }: HomeContentP
                 <span className="brand-word brand-babes">Hub</span>
               </h1>
               <h2 style={{ fontSize: '0.95rem', fontWeight: 600, color: 'var(--gray-4, #b0b0b0)', textAlign: 'center', marginTop: '0.5rem', marginBottom: '0.75rem', letterSpacing: '0.02em' }}>
-                Uganda&apos;s #1 Directory for <strong style={{ color: '#FFD600' }}>Uganda Babes</strong>, <strong style={{ color: '#FF2E55' }}>Sexy Babes Uganda</strong> &amp; <strong style={{ color: '#FFF' }}>Kampala Escorts</strong>
+                Find <strong style={{ color: '#FFD600' }}>Kampala Escorts</strong>, <strong style={{ color: '#FFF' }}>Uganda Escorts</strong> &amp; <strong style={{ color: '#FF2E55' }}>Escorts Near You</strong>
               </h2>
+              <p style={{ fontSize: '0.82rem', color: 'var(--gray-4, #a8a8a8)', textAlign: 'center', marginTop: 0, marginBottom: '0.25rem', maxWidth: '720px', lineHeight: 1.6 }}>
+                Browse verified Ugandan escorts and escorts in Kampala, Entebbe, Jinja, Mbarara and more.{' '}
+                <Link href="/locations" style={{ color: '#FFD600', textDecoration: 'underline', fontWeight: 700 }}>
+                  Browse escorts by location
+                </Link>.
+              </p>
             </section>
 
             {/* ══ LAYOUT: SIDEBAR + CARDS AREA ══ */}
@@ -188,6 +194,14 @@ export default function HomeContent({ profiles, initialCity = '' }: HomeContentP
                     <span>💆</span>
                     <span>Spas</span>
                   </button>
+
+                  <Link
+                    href="/locations"
+                    className="sidebar-nav-btn"
+                  >
+                    <span>📍</span>
+                    <span>Locations</span>
+                  </Link>
 
                   <a
                     href="#faq"
@@ -299,15 +313,15 @@ export default function HomeContent({ profiles, initialCity = '' }: HomeContentP
               <div className="about-inner">
                 <h2>About Uganda Escorts Hub</h2>
                 <p>
-                  Uganda Escorts Hub is Uganda&apos;s #1 adult platform for <strong>hookups, casual encounters, escort services, and private adult companionship</strong>. Whether you&apos;re in Kampala, Entebbe, Jinja, Mbarara or any major town across Uganda — find a verified babe ready to meet, hookup, and have a good time.
+                  Uganda Escorts Hub is Uganda&apos;s #1 adult platform for <strong>Kampala escorts</strong>, <strong>Uganda escorts</strong>, and private adult companionship. Whether you&apos;re searching for <strong>escorts in Kampala</strong>, <strong>escorts in Uganda</strong>, or <strong>escorts near me</strong> in Entebbe, Jinja, Mbarara, Wakiso and other towns — find verified Ugandan escorts ready to meet.
                 </p>
                 <p>
-                  All profiles are manually reviewed and verified. Every listed companion is 18+, voluntarily registered, and provides <strong>real photos and direct WhatsApp or phone contact</strong>. No fake ads, no scam agencies. Browse, pick a babe you like, and connect directly for hookups, massage, full-package services, escort appointments, and unforgettable adult entertainment.
+                  All profiles are manually reviewed and verified. Every listed companion is 18+, voluntarily registered, and provides <strong>real photos and direct WhatsApp or phone contact</strong>. No fake ads, no scam agencies. Browse by location, pick a companion you like, and connect directly for discreet adult meetups and escort services.
                 </p>
                 <div className="about-features">
                   <div className="feature-item"><span className="feature-icon">✅</span><span>Verified Profiles</span></div>
                   <div className="feature-item"><span className="feature-icon">🔒</span><span>Discreet &amp; Private</span></div>
-                  <div className="feature-item"><span className="feature-icon">📍</span><span>Nationwide Hookups</span></div>
+                  <div className="feature-item"><span className="feature-icon">📍</span><span><Link href="/locations" style={{ color: 'inherit', textDecoration: 'underline' }}>Escorts by Location</Link></span></div>
                   <div className="feature-item"><span className="feature-icon">💬</span><span>Direct Contact</span></div>
                   <div className="feature-item"><span className="feature-icon">🔥</span><span>Hookups &amp; Escorts</span></div>
                   <div className="feature-item"><span className="feature-icon">💆</span><span>Massage &amp; More</span></div>
