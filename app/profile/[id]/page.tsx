@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getProfileByIdOrSlug, getProfiles } from '@/app/actions/profiles';
 import ProfileDetailView from '@/components/ProfileDetailView';
-import { getBaseUrl } from '@/lib/site';
+import { getBaseUrl, toCitySlug } from '@/lib/site';
 import '@/app/profile/profile.css';
 
 interface ProfilePageProps {
@@ -21,26 +21,46 @@ export async function generateMetadata({ params }: ProfilePageProps): Promise<Me
     return {
       title: 'Profile Not Found | Uganda Escorts Hub',
       description: 'The requested model profile could not be found.',
+      robots: {
+        index: false,
+        follow: false,
+      },
     };
   }
 
-  const title = `${profile.name} (${profile.age}) — ${profile.location}, Uganda | Uganda Escorts Hub`;
+  const title = `${profile.name} (${profile.age}) - ${profile.location}, Uganda | Uganda Escorts Hub`;
   const description = `${profile.name} is a verified ${profile.tier} adult companion in ${profile.location}, ${profile.city}. View photos, videos, and connect directly on WhatsApp & Phone.`;
   const photoUrl = profile.photoUrl || `${baseUrl}/logo.png`;
+  const profilePath = `/profile/${profile.slug || profile.id}`;
 
   return {
     title,
     description,
+    alternates: {
+      canonical: profilePath,
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+      },
+    },
     openGraph: {
       title,
       description,
-      url: `${baseUrl}/profile/${profile.slug}`,
+      url: `${baseUrl}${profilePath}`,
+      type: 'profile',
+      siteName: 'Uganda Escorts Hub',
       images: [
         {
           url: photoUrl,
           width: 600,
           height: 800,
-          alt: `${profile.name} — ${profile.location}`,
+          alt: `${profile.name} - ${profile.location}`,
         },
       ],
     },
@@ -75,6 +95,8 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
   }
 
   const baseUrl = getBaseUrl();
+  const profilePath = `/profile/${profile.slug || profile.id}`;
+  const citySlug = toCitySlug(profile.city);
   const personSchema = {
     '@context': 'https://schema.org',
     '@type': 'Person',
@@ -88,7 +110,31 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
       addressCountry: 'UG',
     },
     description: profile.about || `${profile.name} on Uganda Escorts Hub`,
-    url: `${baseUrl}/profile/${profile.slug}`,
+    url: `${baseUrl}${profilePath}`,
+  };
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: baseUrl,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: `${profile.city} Escorts`,
+        item: `${baseUrl}/location/${citySlug}`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: profile.name,
+        item: `${baseUrl}${profilePath}`,
+      },
+    ],
   };
 
   return (
@@ -96,6 +142,10 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <ProfileDetailView profile={profile} relatedProfiles={relatedProfiles} />
     </>

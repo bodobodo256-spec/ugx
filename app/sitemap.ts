@@ -3,6 +3,8 @@ import { getBaseUrl } from '@/lib/site';
 import { LOCATIONS } from '@/data/locations';
 import { getProfiles } from '@/app/actions/profiles';
 
+export const dynamic = 'force-dynamic';
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = getBaseUrl();
   const now = new Date();
