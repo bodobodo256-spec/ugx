@@ -366,16 +366,14 @@ button { cursor: pointer; font-family: var(--font); }
   font-weight: 600;
   transition: all var(--transition);
 }
-.mobile-drawer-links li > a:hover {
-  background: var(--yellow-dim);
-  color: var(--yellow);
-}
+.mobile-drawer-links li > a:hover:not(.drawer-telegram-btn),
 .mobile-drawer-links li > a.active,
+.mobile-drawer-links li > a.active:hover,
 .mobile-drawer-links li > a:active:not(.drawer-telegram-btn) {
-  background: var(--yellow);
-  color: var(--black);
-  font-weight: 800;
-  box-shadow: 0 4px 14px rgba(255, 214, 0, 0.28);
+  background: #FFD600 !important;
+  color: #000000 !important;
+  font-weight: 800 !important;
+  box-shadow: none;
 }
 .drawer-section-label {
   font-size: 0.7rem;
@@ -789,21 +787,14 @@ button { cursor: pointer; font-family: var(--font); }
   cursor: pointer;
   transition: all var(--transition);
 }
-.sidebar-nav-btn:hover {
-  background: var(--yellow-dim);
-  color: var(--yellow);
-  border-color: rgba(255, 214, 0, 0.25);
-}
-.sidebar-nav-btn.active {
-  background: var(--yellow);
-  color: var(--black);
-  border-color: var(--yellow);
-  font-weight: 800;
-  box-shadow: 0 4px 14px rgba(255, 214, 0, 0.28);
-}
+.sidebar-nav-btn:hover,
+.sidebar-nav-btn.active,
 .sidebar-nav-btn.active:hover {
-  background: var(--yellow-light);
-  color: var(--black);
+  background: #FFD600 !important;
+  color: #000000 !important;
+  border-color: #FFD600 !important;
+  font-weight: 800 !important;
+  box-shadow: none;
 }
 
 .sidebar-telegram-btn {
