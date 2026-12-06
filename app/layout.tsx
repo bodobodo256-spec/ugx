@@ -25,11 +25,11 @@ const baseUrl = getBaseUrl();
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: 'Kampala Escorts & Uganda Escorts | Escorts Near Me | Uganda Escorts Hub',
+    default: 'Uganda Escorts in Kampala – Verified Ugandan Escorts Near Me',
     template: '%s | Uganda Escorts Hub',
   },
   description:
-    'Find Kampala escorts, Uganda escorts, and verified Ugandan escorts near you. Browse escorts in Kampala and across Uganda including Entebbe, Jinja, Mbarara and Wakiso. Real profiles, direct WhatsApp contact, discreet 18+.',
+    'Uganda Escorts in Kampala and across Uganda. Browse verified Ugandan escorts near you, find escorts in Kampala, Entebbe, Jinja and more, and contact real profiles directly.',
   keywords: SITE_CONFIG.keywords,
   authors: [{ name: 'Uganda Escorts Hub', url: baseUrl }],
   creator: 'Uganda Escorts Hub',
@@ -50,9 +50,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: 'Kampala Escorts & Uganda Escorts | Uganda Escorts Hub',
+    title: 'Uganda Escorts in Kampala – Verified Ugandan Escorts Near Me',
     description:
-      'Find Kampala escorts, Uganda escorts, and Ugandan escorts near you. Browse escorts in Kampala and across Uganda with real profiles and direct WhatsApp contact.',
+      'Uganda Escorts in Kampala and across Uganda. Browse verified Ugandan escorts near you and find escorts in Kampala, Entebbe, Jinja and more.',
     url: baseUrl,
     siteName: 'Uganda Escorts Hub',
     images: [
@@ -68,9 +68,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Kampala Escorts & Uganda Escorts | Uganda Escorts Hub',
+    title: 'Uganda Escorts in Kampala – Verified Ugandan Escorts Near Me',
     description:
-      'Find Kampala escorts, Uganda escorts, and escorts near you in Uganda. Browse verified profiles in Kampala, Entebbe, Jinja and more.',
+      'Find Uganda escorts in Kampala and Ugandan escorts near you. Browse verified profiles across Uganda with direct contact.',
     images: [`${baseUrl}/logo.png`],
   },
   icons: {
@@ -106,9 +106,13 @@ export default function RootLayout({
   const websiteStructuredData = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': `${baseUrl}/#website`,
     name: 'Uganda Escorts Hub',
     alternateName: 'Uganda Escorts Hub',
     url: `${baseUrl}/`,
+    publisher: {
+      '@id': `${baseUrl}/#organization`,
+    },
     potentialAction: {
       '@type': 'SearchAction',
       target: `${baseUrl}/?search={search_term_string}`,
@@ -120,12 +124,19 @@ export default function RootLayout({
   const organizationStructuredData = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': `${baseUrl}/#organization`,
     name: 'Uganda Escorts Hub',
     legalName: 'Uganda Escorts Hub',
     url: `${baseUrl}/`,
-    logo: `${baseUrl}/logo.png`,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${baseUrl}/logo.png`,
+      width: 1018,
+      height: 1018,
+    },
     image: `${baseUrl}/logo.png`,
-    description: "Uganda's #1 adult hookup, companionship, Uganda babes and escort directory across Uganda.",
+    description:
+      'Uganda Escorts Hub is a directory for Uganda escorts, Kampala escorts, and verified Ugandan escorts near you across Uganda.',
     sameAs: [`${baseUrl}/`],
   };
 
