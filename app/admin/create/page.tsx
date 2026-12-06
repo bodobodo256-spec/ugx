@@ -14,6 +14,15 @@ export const metadata: Metadata = {
   },
 };
 
-export default function AdminCreateProfilePage() {
-  return <CreateProfileForm />;
+interface CreatePageProps {
+  searchParams: Promise<{ type?: string }>;
+}
+
+export default async function AdminCreateProfilePage({ searchParams }: CreatePageProps) {
+  const resolved = await searchParams;
+  const rawType = resolved?.type?.toLowerCase();
+  const initialType =
+    rawType === 'spa' ? 'spa' : rawType === 'agency' ? 'agency' : 'escort';
+
+  return <CreateProfileForm initialType={initialType} />;
 }

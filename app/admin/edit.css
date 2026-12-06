@@ -837,3 +837,392 @@
   from { transform: translateY(-20px); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   NEW PROFILE PAGE — CLEAN CENTERED FORM LAYOUT (MATCHING REFERENCE)
+   Uses Uganda Escorts Hub theme: #0b0b0d background, #FFD600 Gold, #FF2E55 Crimson
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+.np-page {
+  min-height: 100vh;
+  background: #0b0b0d;
+  color: #f4f4f5;
+  padding: 2rem 1.25rem 4.5rem;
+  font-family: var(--font, 'Inter', system-ui, sans-serif);
+}
+
+.np-container {
+  max-width: 660px;
+  margin: 0 auto;
+}
+
+.np-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.np-title {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.np-cancel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.48rem 1rem;
+  border-radius: 8px;
+  background: #141416;
+  border: 1px solid #2e2e34;
+  color: #e4e4e7;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.np-cancel-btn:hover {
+  border-color: #FFD600;
+  color: #FFD600;
+  background: #1b1b1f;
+}
+
+/* ── Profile Type Box ── */
+.np-type-box {
+  background: #121215;
+  border: 1px solid #26262a;
+  border-radius: 12px;
+  padding: 1.1rem 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+.np-type-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 0.2rem;
+}
+
+.np-type-desc {
+  font-size: 0.78rem;
+  color: #8e8e93;
+  margin: 0 0 0.9rem;
+}
+
+.np-type-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65rem;
+}
+
+.np-type-btn {
+  padding: 0.68rem 0.75rem;
+  border-radius: 9px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  background: #161619;
+  color: #d4d4d8;
+  border: 1px solid rgba(255, 214, 0, 0.25);
+  transition: all 0.18s ease;
+  text-align: center;
+}
+.np-type-btn:hover {
+  border-color: #FFD600;
+  color: #ffffff;
+}
+.np-type-btn.active {
+  background: #FFD600;
+  color: #09090b;
+  border-color: #FFD600;
+  box-shadow: 0 4px 16px rgba(255, 214, 0, 0.25);
+}
+
+/* ── Stacked Media Upload Controls ── */
+.np-media-block {
+  margin-bottom: 1.15rem;
+}
+
+.np-media-inline {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.np-media-label {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #f4f4f5;
+  margin-bottom: 0.45rem;
+}
+
+.np-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.52rem 0.95rem;
+  border-radius: 8px;
+  background: #141416;
+  border: 1px solid #303036;
+  color: #f4f4f5;
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.np-upload-btn:hover:not(:disabled) {
+  border-color: #FFD600;
+  color: #FFD600;
+  background: #1a1a1e;
+}
+.np-upload-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.np-upload-btn.accent {
+  border-color: rgba(255, 214, 0, 0.45);
+  color: #FFD600;
+}
+.np-upload-btn.accent:hover:not(:disabled) {
+  background: rgba(255, 214, 0, 0.12);
+}
+
+.np-helper-text {
+  font-size: 0.74rem;
+  color: #71717a;
+  margin-top: 0.4rem;
+  display: block;
+}
+
+.np-dashed-divider {
+  border: none;
+  border-top: 1px dashed #2b2b30;
+  margin: 1.35rem 0;
+}
+
+/* ── Photo/Gallery/Video Preview Chips ── */
+.np-photo-preview-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.np-photo-thumb {
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1.5px solid #FFD600;
+  background: #1a1a1d;
+}
+
+.np-gallery-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.65rem;
+}
+
+.np-gallery-item {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #2e2e34;
+  background: #18181b;
+}
+.np-gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.np-remove-chip {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: rgba(239, 68, 68, 0.92);
+  color: #ffffff;
+  border: none;
+  font-size: 11px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* ── Form Grid & Clean Inputs ── */
+.np-form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.np-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.np-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.85rem;
+}
+
+.np-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.np-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #e4e4e7;
+}
+.np-label.gold { color: #FFD600; }
+
+.np-input,
+.np-select,
+.np-textarea {
+  width: 100%;
+  background: #121215;
+  border: 1px solid #2b2b30;
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-family: inherit;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.np-input::placeholder,
+.np-textarea::placeholder {
+  color: #52525b;
+}
+
+.np-input:focus,
+.np-select:focus,
+.np-textarea:focus {
+  outline: none;
+  border-color: #FFD600;
+  box-shadow: 0 0 0 2px rgba(255, 214, 0, 0.14);
+}
+
+.np-textarea {
+  resize: vertical;
+  min-height: 104px;
+  line-height: 1.5;
+}
+
+/* ── Service Quick-Pick Chips ── */
+.np-service-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.45rem;
+}
+
+.np-service-chip {
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  background: #161619;
+  border: 1px solid #2c2c32;
+  color: #a1a1aa;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.np-service-chip:hover {
+  border-color: #FFD600;
+  color: #ffffff;
+}
+.np-service-chip.active {
+  background: rgba(255, 214, 0, 0.16);
+  border-color: #FFD600;
+  color: #FFD600;
+}
+
+/* ── Checkboxes List (Bottom of Form) ── */
+.np-checkbox-group {
+  margin-top: 0.35rem;
+  border-top: 1px solid #222226;
+}
+
+.np-checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.72rem 0;
+  border-bottom: 1px solid #222226;
+  cursor: pointer;
+  user-select: none;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.np-checkbox-row input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  accent-color: #FFD600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.np-check-vip { color: #FFD600; }
+.np-check-verified { color: #22C55E; }
+.np-check-premium { color: #FF2E55; }
+.np-check-live { color: #f4f4f5; }
+
+/* ── Full-Width Save Button ── */
+.np-submit-btn {
+  width: 100%;
+  margin-top: 1.15rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: 10px;
+  border: none;
+  background: #FFD600;
+  color: #09090b;
+  font-size: 0.96rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.18s ease;
+  box-shadow: 0 4px 18px rgba(255, 214, 0, 0.26);
+}
+.np-submit-btn:hover:not(:disabled) {
+  background: #FFE44D;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(255, 214, 0, 0.4);
+}
+.np-submit-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .np-page { padding: 1.25rem 0.9rem 3.5rem; }
+  .np-grid-2,
+  .np-grid-3 { grid-template-columns: 1fr; }
+  .np-type-grid { grid-template-columns: 1fr; }
+}

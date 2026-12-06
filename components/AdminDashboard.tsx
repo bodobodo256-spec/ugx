@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo, useRef, useEffect, useTransition } from 'react';
+import React, { useState, useMemo, useEffect, useTransition } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { type Profile } from '@/db/schema';
@@ -10,8 +10,6 @@ import {
   toggleProfileArchive,
   toggleProfileVip,
   toggleProfilePremium,
-  toggleProfileNew,
-  toggleProfileVerified,
   updatePaymentStatus,
   deleteProfile,
   getAdminProfiles,
@@ -22,6 +20,8 @@ import '@/app/admin/edit.css';
 interface AdminDashboardProps {
   initialProfiles: Profile[];
 }
+
+type AdminTab = 'all' | 'pending' | 'payments' | 'vip' | 'premium' | 'new' | 'archived';
 
 export default function AdminDashboard({ initialProfiles }: AdminDashboardProps) {
   const router = useRouter();
@@ -39,7 +39,7 @@ export default function AdminDashboard({ initialProfiles }: AdminDashboardProps)
 
   // ── Data & Filters State ──
   const [profilesList, setProfilesList] = useState<Profile[]>(initialProfiles);
-  const [activeTab, setActiveTab] = useState<'all' | 'pending' | 'payments' | 'vip' | 'premium' | 'new' | 'archived'>('all');
+  const [activeTab, setActiveTab] = useState<AdminTab>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCity, setSelectedCity] = useState('');
   const [toastMsg, setToastMsg] = useState<string | null>(null);
@@ -50,10 +50,7 @@ export default function AdminDashboard({ initialProfiles }: AdminDashboardProps)
   const [previewPhotoUrl, setPreviewPhotoUrl] = useState<string | null>(null);
   const [actionLoadingId, setActionLoadingId] = useState<number | null>(null);
 
-  // ── View Mode (table for desktop, cards for mobile) ──
-  const [viewMode, setViewMode] = useState<'table' | 'cards'>('cards');
-
-  // ── Sync profilesList when server re-fetches (router.refresh()) ──
+  // ── Sync profilesList when server re-fetches ──
   useEffect(() => {
     setProfilesList(initialProfiles);
   }, [initialProfiles]);
@@ -118,29 +115,27 @@ export default function AdminDashboard({ initialProfiles }: AdminDashboardProps)
   // ── Filtered Profiles ──
   const filteredProfiles = useMemo(() => {
     return profilesList.filter((p) => {
-      // Tab filter
       if (activeTab === 'pending' && p.isApproved) return false;
       if (activeTab === 'payments' && p.paymentStatus === 'verified') return false;
       if (activeTab === 'vip' && !p.tier.startsWith('VIP')) return false;
       if (activeTab === 'premium' && !p.isPremium && p.tier !== 'Premium') return false;
       if (activeTab === 'new' && !p.isNew) return false;
       if (activeTab === 'archived' && !p.isArchived) return false;
-      if (activeTab !== 'archived' && p.isArchived) return false; // Hide archived in regular tabs
+      if (activeTab !== 'archived' && p.isArchived) return false;
 
-      // City filter
       if (selectedCity && p.city.toLowerCase() !== selectedCity.toLowerCase()) {
         return false;
       }
 
-      // Search query
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase();
-        const matchesName = p.name.toLowerCase().includes(q);
-        const matchesPhone = p.phone.toLowerCase().includes(q);
-        const matchesWa = p.whatsapp.toLowerCase().includes(q);
-        const matchesLoc = p.location.toLowerCase().includes(q);
-        const matchesRef = (p.paymentRef ?? '').toLowerCase().includes(q);
-        return matchesName || matchesPhone || matchesWa || matchesLoc || matchesRef;
+        return (
+          p.name.toLowerCase().includes(q) ||
+          p.phone.toLowerCase().includes(q) ||
+          p.whatsapp.toLowerCase().includes(q) ||
+          p.location.toLowerCase().includes(q) ||
+          (p.paymentRef ?? '').toLowerCase().includes(q)
+        );
       }
 
       return true;
@@ -149,17 +144,26 @@ export default function AdminDashboard({ initialProfiles }: AdminDashboardProps)
 
   // ── Stats Calculations ──
   const stats = useMemo(() => {
-    const total = profilesList.length;
+    const activeCount = profilesList.filter((p) => !p.isArchived).length;
     const pendingApproval = profilesList.filter((p) => !p.isApproved && !p.isArchived).length;
     const pendingPayments = profilesList.filter((p) => p.paymentStatus !== 'verified' && !p.isArchived).length;
     const vipCount = profilesList.filter((p) => p.tier.startsWith('VIP') && !p.isArchived).length;
     const premiumCount = profilesList.filter((p) => (p.isPremium || p.tier === 'Premium') && !p.isArchived).length;
+    const newCount = profilesList.filter((p) => p.isNew && !p.isArchived).length;
     const archivedCount = profilesList.filter((p) => p.isArchived).length;
 
-    return { total, pendingApproval, pendingPayments, vipCount, premiumCount, archivedCount };
+    return {
+      activeCount,
+      pendingApproval,
+      pendingPayments,
+      vipCount,
+      premiumCount,
+      newCount,
+      archivedCount,
+    };
   }, [profilesList]);
 
-  // ── Generic action runner: calls server action, shows toast, then refreshes from DB ──
+  // ── Generic Action Runner ──
   const runAction = async <T extends { success: boolean; error?: string }>(
     label: string,
     action: () => Promise<T>,
@@ -170,38 +174,42 @@ export default function AdminDashboard({ initialProfiles }: AdminDashboardProps)
     const res = await action();
     if (res.success) {
       showToast(`✅ ${successMsg}`);
-      // Refresh state directly from DB
       try {
         const fresh = await getAdminProfiles();
         if (fresh) setProfilesList(fresh);
       } catch (err) {
         console.error('Fetch error:', err);
       }
-      startTransition(() => { router.refresh(); });
+      startTransition(() => {
+        router.refresh();
+      });
     } else {
       const errMsg = res.error ?? 'Unknown error';
       showToast(`❌ ${label} failed: ${errMsg}`, true);
-      // Revert optimistic update by re-syncing from server
       try {
         const fresh = await getAdminProfiles();
         if (fresh) setProfilesList(fresh);
       } catch (err) {
         console.error('Fetch error:', err);
       }
-      startTransition(() => { router.refresh(); });
+      startTransition(() => {
+        router.refresh();
+      });
     }
   };
 
   // ── Quick Toggle Handlers ──
-
   const handleToggleApproval = async (profile: Profile) => {
     const nextVal = !profile.isApproved;
     setActionLoadingId(profile.id);
     await runAction(
       'Approval',
       () => toggleProfileApproval(profile.id, nextVal),
-      `${profile.name} is now ${nextVal ? 'Approved & Live ✅' : 'Revoked — Hidden from public'}`,
-      () => setProfilesList((prev) => prev.map((p) => p.id === profile.id ? { ...p, isApproved: nextVal } : p))
+      `${profile.name} is now ${nextVal ? 'Approved & Live ✅' : 'Pending / Hidden'}`,
+      () =>
+        setProfilesList((prev) =>
+          prev.map((p) => (p.id === profile.id ? { ...p, isApproved: nextVal } : p))
+        )
     );
     setActionLoadingId(null);
   };
@@ -213,7 +221,10 @@ export default function AdminDashboard({ initialProfiles }: AdminDashboardProps)
       'Archive',
       () => toggleProfileArchive(profile.id, nextVal),
       `${profile.name} ${nextVal ? 'archived 📦' : 'restored to active ↩️'}`,
-      () => setProfilesList((prev) => prev.map((p) => p.id === profile.id ? { ...p, isArchived: nextVal } : p))
+      () =>
+        setProfilesList((prev) =>
+          prev.map((p) => (p.id === profile.id ? { ...p, isArchived: nextVal } : p))
+        )
     );
     setActionLoadingId(null);
   };
@@ -226,7 +237,10 @@ export default function AdminDashboard({ initialProfiles }: AdminDashboardProps)
       'VIP',
       () => toggleProfileVip(profile.id, nextVal),
       `${profile.name} tier → ${nextVal ? 'VIP ⭐' : 'Standard'}`,
-      () => setProfilesList((prev) => prev.map((p) => p.id === profile.id ? { ...p, tier: nextVal ? 'VIP' : 'Standard' } : p))
+      () =>
+        setProfilesList((prev) =>
+          prev.map((p) => (p.id === profile.id ? { ...p, tier: nextVal ? 'VIP' : 'Standard' } : p))
+        )
     );
     setActionLoadingId(null);
   };
@@ -237,41 +251,11 @@ export default function AdminDashboard({ initialProfiles }: AdminDashboardProps)
     await runAction(
       'Premium',
       () => toggleProfilePremium(profile.id, nextVal),
-      `${profile.name} Premium ${nextVal ? 'activated 💎' : 'removed'}`,
-      () => setProfilesList((prev) => prev.map((p) => p.id === profile.id ? { ...p, isPremium: nextVal } : p))
-    );
-    setActionLoadingId(null);
-  };
-
-  const handleToggleNew = async (profile: Profile) => {
-    const nextVal = !profile.isNew;
-    setActionLoadingId(profile.id);
-    await runAction(
-      'New badge',
-      () => toggleProfileNew(profile.id, nextVal),
-      `${profile.name} "New" badge ${nextVal ? 'enabled 🆕' : 'removed'}`,
-      () => setProfilesList((prev) => prev.map((p) => p.id === profile.id ? { ...p, isNew: nextVal } : p))
-    );
-    setActionLoadingId(null);
-  };
-
-  const handleQuickVerifyPayment = async (profile: Profile) => {
-    const isCurrentlyPaid = profile.paymentStatus === 'verified';
-    const nextStatus = isCurrentlyPaid ? 'pending' : 'verified';
-    const amount = profile.tier.startsWith('VIP') ? 25000 : 10000;
-    setActionLoadingId(profile.id);
-    await runAction(
-      'Payment',
-      () => updatePaymentStatus(profile.id, nextStatus, amount),
-      nextStatus === 'verified'
-        ? `Payment verified (${amount.toLocaleString()} UGX) — Profile approved! 💳`
-        : 'Payment marked as Pending',
-      () => setProfilesList((prev) =>
-        prev.map((p) => p.id === profile.id
-          ? { ...p, paymentStatus: nextStatus, paymentAmount: amount, isApproved: nextStatus === 'verified' ? true : p.isApproved }
-          : p
+      `${profile.name} Boost/Premium ${nextVal ? 'activated 🔥' : 'removed'}`,
+      () =>
+        setProfilesList((prev) =>
+          prev.map((p) => (p.id === profile.id ? { ...p, isPremium: nextVal } : p))
         )
-      )
     );
     setActionLoadingId(null);
   };
@@ -292,8 +276,7 @@ export default function AdminDashboard({ initialProfiles }: AdminDashboardProps)
   const handleSavePaymentModal = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!paymentModalProfile) return;
-    const form = e.currentTarget;
-    const formData = new FormData(form);
+    const formData = new FormData(e.currentTarget);
     const status = formData.get('paymentStatus') as 'verified' | 'pending' | 'unpaid' | 'failed';
     const amount = parseInt((formData.get('paymentAmount') as string) || '0', 10);
     const ref = (formData.get('paymentRef') as string) || '';
@@ -303,13 +286,20 @@ export default function AdminDashboard({ initialProfiles }: AdminDashboardProps)
       'Payment update',
       () => updatePaymentStatus(paymentModalProfile.id, status, amount, ref),
       `Payment updated for ${paymentModalProfile.name}!`,
-      () => setProfilesList((prev) =>
-        prev.map((p) =>
-          p.id === paymentModalProfile.id
-            ? { ...p, paymentStatus: status, paymentAmount: amount, paymentRef: ref, isApproved: status === 'verified' ? true : p.isApproved }
-            : p
+      () =>
+        setProfilesList((prev) =>
+          prev.map((p) =>
+            p.id === paymentModalProfile.id
+              ? {
+                  ...p,
+                  paymentStatus: status,
+                  paymentAmount: amount,
+                  paymentRef: ref,
+                  isApproved: status === 'verified' ? true : p.isApproved,
+                }
+              : p
+          )
         )
-      )
     );
     setActionLoadingId(null);
     setPaymentModalProfile(null);
@@ -319,42 +309,60 @@ export default function AdminDashboard({ initialProfiles }: AdminDashboardProps)
   if (!isAuthenticated) {
     return (
       <div className="admin-page" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <div style={{ maxWidth: '440px', width: '100%', background: '#121212', border: '1px solid #333', borderRadius: '16px', padding: '2.5rem', boxShadow: '0 10px 40px rgba(0,0,0,0.8)' }}>
+        <div
+          style={{
+            maxWidth: '420px',
+            width: '100%',
+            background: '#141417',
+            border: '1px solid #2b2b30',
+            borderRadius: '16px',
+            padding: '2.25rem',
+            boxShadow: '0 14px 45px rgba(0,0,0,0.8)',
+          }}
+        >
           <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
             <img
               src="/logo.png"
               alt="Uganda Escorts Hub Logo"
               style={{
-                width: '70px',
-                height: '70px',
-                margin: '0 auto 0.9rem',
+                width: '66px',
+                height: '66px',
+                margin: '0 auto 0.85rem',
                 display: 'block',
+                borderRadius: '50%',
               }}
             />
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.8rem' }}>
-              <span style={{ fontSize: '1.8rem', fontWeight: 900, color: '#fff' }}>Uganda</span>
-              <span style={{ fontSize: '1.8rem', fontWeight: 900, color: '#FF2E55', fontStyle: 'italic' }}>Escorts</span>
-              <span style={{ fontSize: '1.8rem', fontWeight: 900, color: '#FFD600' }}>Hub</span>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', marginBottom: '0.75rem' }}>
+              <span style={{ fontSize: '1.65rem', fontWeight: 900, color: '#fff' }}>Uganda</span>
+              <span style={{ fontSize: '1.65rem', fontWeight: 900, color: '#FF2E55', fontStyle: 'italic' }}>Escorts</span>
+              <span style={{ fontSize: '1.65rem', fontWeight: 900, color: '#FFD600' }}>Hub</span>
             </div>
-            <div className="uganda-tri-bar" style={{ justifyContent: 'center', margin: '0.4rem auto 0.8rem' }}>
-              <span className="bar-stripe bar-black"></span>
-              <span className="bar-stripe bar-yellow"></span>
-              <span className="bar-stripe bar-red"></span>
-            </div>
-            <h2 style={{ fontSize: '1.25rem', color: '#fff', fontWeight: 800 }}>Admin Portal Access</h2>
-            <p style={{ color: '#888', fontSize: '0.85rem' }}>Enter your administrator passkey to manage profiles, verify weekly payments, and approve listings.</p>
+            <h2 style={{ fontSize: '1.2rem', color: '#fff', fontWeight: 800, marginBottom: '0.35rem' }}>
+              Admin Portal Access
+            </h2>
+            <p style={{ color: '#8e8e93', fontSize: '0.83rem', margin: 0 }}>
+              Enter your administrator passkey to manage profiles, verify payments, and approve listings.
+            </p>
           </div>
 
           <form onSubmit={handleLogin}>
-            <div style={{ marginBottom: '1.25rem' }}>
-              <label style={{ display: 'block', color: '#aaa', fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', marginBottom: '0.4rem' }}>
+            <div style={{ marginBottom: '1.15rem' }}>
+              <label
+                style={{
+                  display: 'block',
+                  color: '#a1a1aa',
+                  fontSize: '0.75rem',
+                  fontWeight: 700,
+                  textTransform: 'uppercase',
+                  marginBottom: '0.4rem',
+                }}
+              >
                 Admin Passkey
               </label>
               <input
                 type="password"
                 className="admin-input"
-                style={{ width: '100%' }}
-                placeholder="Enter passkey (e.g. admin256)"
+                placeholder="Enter passkey"
                 value={passkeyInput}
                 onChange={(e) => setPasskeyInput(e.target.value)}
                 autoFocus
@@ -367,12 +375,12 @@ export default function AdminDashboard({ initialProfiles }: AdminDashboardProps)
               )}
             </div>
 
-            <button type="submit" className="admin-btn admin-btn-primary" style={{ width: '100%', justifyContent: 'center', padding: '0.75rem' }}>
-              🔒 Unlock Admin Dashboard
+            <button type="submit" className="admin-btn admin-btn-primary" style={{ width: '100%', padding: '0.72rem' }}>
+              🔒 Unlock Admin Panel
             </button>
 
-            <div style={{ marginTop: '1.5rem', textAlign: 'center' }}>
-              <Link href="/" style={{ color: '#888', fontSize: '0.82rem', textDecoration: 'none' }}>
+            <div style={{ marginTop: '1.35rem', textAlign: 'center' }}>
+              <Link href="/" style={{ color: '#8e8e93', fontSize: '0.82rem', textDecoration: 'none' }}>
                 ← Return to Public Website
               </Link>
             </div>
@@ -382,210 +390,128 @@ export default function AdminDashboard({ initialProfiles }: AdminDashboardProps)
     );
   }
 
+  const isManageTab = activeTab === 'all' || activeTab === 'vip' || activeTab === 'premium' || activeTab === 'new' || activeTab === 'archived';
+
   return (
     <div className="admin-page">
       <div className="admin-container">
 
-        {/* ══ HEADER ══ */}
-        <header className="admin-header">
-          <div className="admin-header-left">
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
-              <img
-                src="/logo.png"
-                alt="Uganda Escorts Hub Logo"
-                style={{
-                  width: '46px',
-                  height: '46px',
-                  flexShrink: 0,
-                }}
-              />
-              <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                  <h1 className="admin-title">
-                    <span style={{ color: '#FFD600' }}>Uganda Escorts Hub</span>
-                    <span style={{ fontSize: '1rem', color: '#888' }}>/</span>
-                    <span style={{ fontSize: '1.1rem' }}>Admin Dashboard</span>
-                  </h1>
-                  <span className="admin-badge">LIVE ADMIN</span>
-                </div>
-                <div style={{ fontSize: '0.8rem', color: '#777', marginTop: '2px' }}>
-                  Manage models, approve pending submissions, verify weekly mobile money payments (10,000shs / 25,000shs), and configure VIP/Premium statuses.
-                </div>
-              </div>
-            </div>
+        {/* ══ TOP BAR (Admin Panel + Add Actions + Logout) ══ */}
+        <header className="admin-top-bar">
+          <div className="admin-top-title">
+            <h1 className="admin-title">Admin Panel</h1>
+            <span className="admin-badge">Uganda Escorts Hub</span>
           </div>
 
           <div className="admin-header-actions">
-            <Link href="/" target="_blank" className="admin-btn admin-btn-secondary">
-              🌐 View Live Site
+            <Link href="/admin/create?type=escort" className="admin-btn admin-btn-primary">
+              + Add Escort
             </Link>
+            <Link href="/admin/create?type=spa" className="admin-btn admin-btn-primary">
+              + Add Spa
+            </Link>
+            <Link href="/admin/create?type=agency" className="admin-btn admin-btn-primary">
+              + Add Agency
+            </Link>
+
             <button
               type="button"
               onClick={handleRefresh}
-              className="admin-btn admin-btn-secondary"
-              title="Sync latest data directly from Cloudflare D1"
+              className="admin-btn admin-btn-icon"
+              title="Refresh from Cloudflare D1"
               disabled={isPending}
+              aria-label="Refresh Database"
             >
-              🔄 Refresh DB
+              🔄
             </button>
             <Link
-              href="/admin/create"
-              className="admin-btn admin-btn-primary"
+              href="/"
+              target="_blank"
+              className="admin-btn admin-btn-icon"
+              title="View Live Site"
+              aria-label="View Live Site"
             >
-              ➕ Add New Profile
+              🌐
             </Link>
             <button
               type="button"
               onClick={handleLogout}
-              className="admin-btn admin-btn-secondary"
+              className="admin-btn admin-btn-icon"
               title="Logout from admin session"
+              aria-label="Logout"
             >
-              🚪 Logout
+              ↪
             </button>
           </div>
         </header>
 
-        {/* ══ KPI SUMMARY CARDS ══ */}
-        <div className="admin-kpis">
-          <div
-            className={`kpi-card ${activeTab === 'all' ? 'active' : ''}`}
-            onClick={() => setActiveTab('all')}
-          >
-            <div className="kpi-title">
-              <span>Total Profiles</span>
-              <span>👥</span>
-            </div>
-            <div className="kpi-value">{stats.total}</div>
-            <div className="kpi-indicator">All registered babes</div>
-          </div>
-
-          <div
-            className={`kpi-card ${stats.pendingApproval > 0 ? 'kpi-alert' : ''} ${activeTab === 'pending' ? 'active' : ''}`}
-            onClick={() => setActiveTab('pending')}
-          >
-            <div className="kpi-title">
-              <span>Pending Approval</span>
-              <span>⏳</span>
-            </div>
-            <div className="kpi-value" style={{ color: stats.pendingApproval > 0 ? '#FFD600' : '#fff' }}>
-              {stats.pendingApproval}
-            </div>
-            <div className="kpi-indicator">Needs admin review</div>
-          </div>
-
-          <div
-            className={`kpi-card ${stats.pendingPayments > 0 ? 'kpi-alert' : ''} ${activeTab === 'payments' ? 'active' : ''}`}
-            onClick={() => setActiveTab('payments')}
-          >
-            <div className="kpi-title">
-              <span>Unverified Payments</span>
-              <span>💳</span>
-            </div>
-            <div className="kpi-value" style={{ color: stats.pendingPayments > 0 ? '#FF2E55' : '#fff' }}>
-              {stats.pendingPayments}
-            </div>
-            <div className="kpi-indicator">MoMo fee verification</div>
-          </div>
-
-          <div
-            className={`kpi-card ${activeTab === 'vip' ? 'active' : ''}`}
-            onClick={() => setActiveTab('vip')}
-          >
-            <div className="kpi-title">
-              <span>VIP Babes</span>
-              <span>⭐</span>
-            </div>
-            <div className="kpi-value" style={{ color: '#FFD600' }}>{stats.vipCount}</div>
-            <div className="kpi-indicator">25,000shs / week</div>
-          </div>
-
-          <div
-            className={`kpi-card ${activeTab === 'premium' ? 'active' : ''}`}
-            onClick={() => setActiveTab('premium')}
-          >
-            <div className="kpi-title">
-              <span>Premium Babes</span>
-              <span>💎</span>
-            </div>
-            <div className="kpi-value" style={{ color: '#d2b4de' }}>{stats.premiumCount}</div>
-            <div className="kpi-indicator">Elite badge active</div>
-          </div>
-
-          <div
-            className={`kpi-card ${activeTab === 'archived' ? 'active' : ''}`}
-            onClick={() => setActiveTab('archived')}
-          >
-            <div className="kpi-title">
-              <span>Archived</span>
-              <span>📦</span>
-            </div>
-            <div className="kpi-value" style={{ color: '#888' }}>{stats.archivedCount}</div>
-            <div className="kpi-indicator">Hidden from public</div>
-          </div>
-        </div>
-
-        {/* ══ CONTROLS: TABS & SEARCH ══ */}
-        <div className="admin-controls">
-          <div className="admin-tabs">
+        {/* ══ MAIN NAVIGATION TABS ══ */}
+        <nav className="admin-main-nav" aria-label="Admin Sections">
+          <div className="admin-nav-links">
             <button
-              className={`admin-tab ${activeTab === 'all' ? 'active' : ''}`}
+              type="button"
+              className={`admin-nav-tab ${isManageTab ? 'active' : ''}`}
               onClick={() => setActiveTab('all')}
             >
-              All Profiles <span className="tab-badge">{stats.total - stats.archivedCount}</span>
+              <span>Manage Profiles ({stats.activeCount})</span>
             </button>
+
             <button
-              className={`admin-tab ${activeTab === 'pending' ? 'active' : ''}`}
+              type="button"
+              className={`admin-nav-tab ${activeTab === 'pending' ? 'active' : ''}`}
               onClick={() => setActiveTab('pending')}
             >
-              ⏳ Pending Approval <span className="tab-badge" style={{ background: stats.pendingApproval > 0 ? '#FFD600' : '#333', color: stats.pendingApproval > 0 ? '#000' : '#fff' }}>{stats.pendingApproval}</span>
+              <span>📋 Pending Review</span>
+              {stats.pendingApproval > 0 && (
+                <span className="admin-nav-count alert">{stats.pendingApproval}</span>
+              )}
             </button>
+
             <button
-              className={`admin-tab ${activeTab === 'payments' ? 'active' : ''}`}
+              type="button"
+              className={`admin-nav-tab ${activeTab === 'payments' ? 'active' : ''}`}
               onClick={() => setActiveTab('payments')}
             >
-              💳 Payment Verification <span className="tab-badge" style={{ background: stats.pendingPayments > 0 ? '#FF2E55' : '#333' }}>{stats.pendingPayments}</span>
-            </button>
-            <button
-              className={`admin-tab ${activeTab === 'vip' ? 'active' : ''}`}
-              onClick={() => setActiveTab('vip')}
-            >
-              ⭐ VIP Profiles <span className="tab-badge">{stats.vipCount}</span>
-            </button>
-            <button
-              className={`admin-tab ${activeTab === 'premium' ? 'active' : ''}`}
-              onClick={() => setActiveTab('premium')}
-            >
-              💎 Premium Profiles <span className="tab-badge">{stats.premiumCount}</span>
-            </button>
-            <button
-              className={`admin-tab ${activeTab === 'new' ? 'active' : ''}`}
-              onClick={() => setActiveTab('new')}
-            >
-              🆕 New Babes
-            </button>
-            <button
-              className={`admin-tab ${activeTab === 'archived' ? 'active' : ''}`}
-              onClick={() => setActiveTab('archived')}
-            >
-              📦 Archived Babes <span className="tab-badge">{stats.archivedCount}</span>
+              <span>💳 Payments</span>
+              {stats.pendingPayments > 0 && (
+                <span className="admin-nav-count alert">{stats.pendingPayments}</span>
+              )}
             </button>
           </div>
+        </nav>
 
-          <div className="admin-filter-row">
-            <input
-              type="text"
-              className="admin-search-input"
-              placeholder="Search by name, phone, WhatsApp, location, or payment ref..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-            />
+        {/* ══ SEARCH BAR & STATUS PILLS ══ */}
+        <section className="admin-search-section">
+          <div className="admin-search-row">
+            <div className="admin-search-box">
+              <svg
+                className="admin-search-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-4.2-4.2" />
+              </svg>
+              <input
+                type="text"
+                className="admin-search-input"
+                placeholder="Search by name or phone..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+            </div>
 
             <select
               className="admin-select"
               value={selectedCity}
               onChange={(e) => setSelectedCity(e.target.value)}
+              aria-label="Filter by city"
             >
-              <option value="">All Cities / Districts</option>
+              <option value="">All Cities</option>
               {LOCATIONS.map((loc) => (
                 <option key={loc.slug} value={loc.name}>
                   {loc.name}
@@ -593,494 +519,268 @@ export default function AdminDashboard({ initialProfiles }: AdminDashboardProps)
               ))}
             </select>
 
-            {/* View mode toggle */}
-            <div className="view-mode-toggle">
-              <button
-                type="button"
-                className={`view-mode-btn ${viewMode === 'cards' ? 'active' : ''}`}
-                onClick={() => setViewMode('cards')}
-                title="Card view — works on all screen sizes"
-              >
-                🃏 Cards
-              </button>
-              <button
-                type="button"
-                className={`view-mode-btn ${viewMode === 'table' ? 'active' : ''}`}
-                onClick={() => setViewMode('table')}
-                title="Table view — best for desktop"
-              >
-                📋 Table
-              </button>
-            </div>
-
-
             {(searchQuery || selectedCity) && (
               <button
                 type="button"
                 className="admin-btn admin-btn-secondary"
-                style={{ padding: '0.5rem 0.8rem', fontSize: '0.8rem' }}
                 onClick={() => {
                   setSearchQuery('');
                   setSelectedCity('');
                 }}
               >
-                ✕ Reset Filters
+                ✕ Clear
               </button>
             )}
           </div>
-        </div>
 
-        {/* ══ CARD VIEW (default — all buttons visible on mobile & desktop) ══ */}
-        {viewMode === 'cards' && (
-          filteredProfiles.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '3rem 1rem', color: '#888', background: '#111', borderRadius: '14px', border: '1px solid #222', marginBottom: '1.5rem' }}>
-              No profiles found matching this filter or search.
-            </div>
-          ) : (
-            <div className="admin-cards-grid">
-              {filteredProfiles.map((p) => {
-                const isVip = p.tier.startsWith('VIP');
-                const isPaid = p.paymentStatus === 'verified';
-                const isLoading = actionLoadingId === p.id;
-                return (
-                  <div
-                    key={p.id}
-                    className={`admin-profile-card ${!p.isApproved && !p.isArchived ? 'card-unapproved' : ''} ${p.isArchived ? 'card-archived' : ''}`}
-                  >
-                    {/* Top: Photo + Info */}
-                    <div className="card-top">
-                      <div
-                        className="card-photo-box"
-                        onClick={() => p.photoUrl && setPreviewPhotoUrl(p.photoUrl)}
-                        title="Click to preview photo"
-                      >
-                        <img
-                          src={p.photoUrl || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&h=120&q=80'}
-                          alt={p.name}
-                          className="card-photo-img"
-                        />
+          <p className="admin-search-hint">
+            Search active and archived profiles by name, phone, or WhatsApp.
+          </p>
+
+          <div className="admin-filter-pills">
+            <button
+              type="button"
+              className={`filter-pill ${activeTab === 'all' ? 'active' : ''}`}
+              onClick={() => setActiveTab('all')}
+            >
+              Active ({stats.activeCount})
+            </button>
+
+            <button
+              type="button"
+              className={`filter-pill ${activeTab === 'archived' ? 'active-archived' : ''}`}
+              onClick={() => setActiveTab('archived')}
+            >
+              📦 Archived ({stats.archivedCount})
+            </button>
+
+            <button
+              type="button"
+              className={`filter-pill ${activeTab === 'vip' ? 'active' : ''}`}
+              onClick={() => setActiveTab('vip')}
+            >
+              ⭐ VIP ({stats.vipCount})
+            </button>
+
+            <button
+              type="button"
+              className={`filter-pill ${activeTab === 'premium' ? 'active' : ''}`}
+              onClick={() => setActiveTab('premium')}
+            >
+              🔥 Boosted ({stats.premiumCount})
+            </button>
+
+            <button
+              type="button"
+              className={`filter-pill ${activeTab === 'new' ? 'active' : ''}`}
+              onClick={() => setActiveTab('new')}
+            >
+              🆕 New ({stats.newCount})
+            </button>
+          </div>
+        </section>
+
+        {/* ══ 3-COLUMN COMPACT PROFILE CARDS GRID ══ */}
+        {filteredProfiles.length === 0 ? (
+          <div
+            style={{
+              textAlign: 'center',
+              padding: '3rem 1rem',
+              color: '#8e8e93',
+              background: '#141417',
+              borderRadius: '12px',
+              border: '1px solid #26262a',
+            }}
+          >
+            No profiles found matching this filter or search.
+          </div>
+        ) : (
+          <div className="admin-cards-grid">
+            {filteredProfiles.map((p) => {
+              const isVip = p.tier.startsWith('VIP');
+              const isPremium = Boolean(p.isPremium || p.tier === 'Premium');
+              const isPaid = p.paymentStatus === 'verified';
+              const isLoading = actionLoadingId === p.id;
+
+              return (
+                <div
+                  key={p.id}
+                  className={`admin-compact-card ${!p.isApproved && !p.isArchived ? 'card-unapproved' : ''} ${p.isArchived ? 'card-archived' : ''}`}
+                >
+                  {/* Top Row: Circular Avatar + Name/Badges + Age/Location */}
+                  <div className="compact-card-head">
+                    <button
+                      type="button"
+                      className="compact-avatar-btn"
+                      onClick={() => p.photoUrl && setPreviewPhotoUrl(p.photoUrl)}
+                      title="Preview full photo"
+                    >
+                      <img
+                        src={
+                          p.photoUrl ||
+                          'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&h=120&q=80'
+                        }
+                        alt={p.name}
+                        className="compact-avatar-img"
+                      />
+                    </button>
+
+                    <div className="compact-meta">
+                      <div className="compact-name-row">
+                        <Link
+                          href={`/profile/${p.slug || p.id}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="compact-name"
+                          title={`Open ${p.name}'s public page`}
+                        >
+                          {p.name}
+                        </Link>
+                        {isVip && <span className="micro-badge micro-vip">★ VIP</span>}
+                        {p.isApproved ? (
+                          <span className="micro-badge micro-verified">Verified</span>
+                        ) : (
+                          <span className="micro-badge micro-pending">Pending</span>
+                        )}
+                        {isPremium && <span className="micro-badge micro-boosted">🔥 BOOSTED</span>}
+                        {!isPaid && <span className="micro-badge micro-unpaid">Unpaid</span>}
                       </div>
-                      <div className="card-info">
-                        <div className="card-name-row">
-                          <h3 className="card-name">{p.name}</h3>
-                          <span className={`pill ${isVip ? 'pill-vip' : p.tier === 'Premium' ? 'pill-premium' : 'pill-standard'}`} style={{ fontSize: '0.7rem', padding: '0.2rem 0.5rem' }}>
-                            {isVip ? '⭐ VIP' : p.tier === 'Premium' ? '💎' : p.tier}
-                          </span>
-                        </div>
-                        <div className="card-location">📍 {p.location || p.city} · {p.age} yrs</div>
-                        <div style={{ display: 'flex', gap: '0.3rem', flexWrap: 'wrap', marginBottom: '0.5rem' }}>
-                          {p.isNew && <span className="badge-tag badge-new">NEW</span>}
-                          {p.isVerified && <span className="badge-tag badge-verified">VERIFIED</span>}
-                          {p.isArchived && <span className="badge-tag" style={{ background: '#444', color: '#ccc' }}>ARCHIVED</span>}
-                          {p.isPremium && <span className="badge-tag" style={{ background: '#7d3c98', color: '#fff' }}>PREM</span>}
-                        </div>
-                        <div className="card-contacts">
-                          <a href={`tel:${p.phone}`} className="contact-link">📞 {p.phone}</a>
-                          <a href={`https://wa.me/${p.whatsapp}`} target="_blank" rel="noopener noreferrer" className="contact-link wa">💬 WhatsApp</a>
-                        </div>
-                      </div>
-                    </div>
 
-                    {/* Status Strip */}
-                    <div className="card-status-strip">
-                      <span className={`pill ${p.isApproved ? 'pill-approved' : 'pill-pending'}`} style={{ fontSize: '0.72rem' }}>
-                        {p.isApproved ? '✅ Approved' : '⏳ Pending'}
-                      </span>
-                      <span className={`pill ${isPaid ? 'pill-approved' : p.paymentStatus === 'unpaid' ? 'pill-unpaid' : 'pill-pending'}`} style={{ fontSize: '0.72rem' }}>
-                        {isPaid ? `🟢 Paid (${(p.paymentAmount || (isVip ? 25000 : 10000)).toLocaleString()}shs)` : p.paymentStatus === 'unpaid' ? '🔴 Unpaid' : '🟡 Pending Pay'}
-                      </span>
-                      {p.paymentRef && (
-                        <span style={{ fontSize: '0.7rem', color: '#FFD600' }} title={p.paymentRef}>
-                          Ref: {p.paymentRef.slice(0, 14)}{p.paymentRef.length > 14 ? '…' : ''}
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Primary Buttons */}
-                    <div className="card-primary-actions">
-                      <Link
-                        href={`/admin/edit/${p.id}`}
-                        className="btn-card-edit"
-                        style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none' }}
-                      >
-                        ✏️ Edit Full Profile
-                      </Link>
-                      <Link
-                        href={`/profile/${p.slug || p.id}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-card-payment"
-                        style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none', background: '#1c1c1e', border: '1px solid #333', color: '#ccc' }}
-                      >
-                        👁️ View Page
-                      </Link>
-                      <button type="button" className="btn-card-payment" onClick={() => setPaymentModalProfile(p)} disabled={isLoading}>
-                        💳 Payment
-                      </button>
-                    </div>
-
-                    {/* Toggle Chips Grid */}
-                    <div className="card-toggles-section">
-                      <div className="toggles-header">
-                        <span>Quick Actions</span>
-                        {isLoading && <span style={{ color: '#FFD600', fontWeight: 700 }}>⏳ Saving to DB...</span>}
-                      </div>
-                      <div className="toggles-buttons-grid">
-                        <button
-                          type="button"
-                          className={`toggle-chip ${p.isApproved ? 'active-approval' : ''}`}
-                          onClick={() => handleToggleApproval(p)}
-                          disabled={isLoading}
-                        >
-                          {p.isApproved ? '✅ Approved' : '⏳ Approve'}
-                        </button>
-                        <button
-                          type="button"
-                          className={`toggle-chip ${isPaid ? 'active-approval' : ''}`}
-                          onClick={() => handleQuickVerifyPayment(p)}
-                          disabled={isLoading}
-                        >
-                          {isPaid ? '💳 Paid ✓' : '💳 Verify Pay'}
-                        </button>
-                        <button
-                          type="button"
-                          className={`toggle-chip ${isVip ? 'active-vip' : ''}`}
-                          onClick={() => handleToggleVip(p)}
-                          disabled={isLoading}
-                        >
-                          ⭐ {isVip ? 'VIP ON' : 'Make VIP'}
-                        </button>
-                        <button
-                          type="button"
-                          className={`toggle-chip ${p.isPremium ? 'active-prem' : ''}`}
-                          onClick={() => handleTogglePremium(p)}
-                          disabled={isLoading}
-                        >
-                          💎 {p.isPremium ? 'Prem ON' : 'Premium'}
-                        </button>
-                        <button
-                          type="button"
-                          className={`toggle-chip ${p.isNew ? 'active-new' : ''}`}
-                          onClick={() => handleToggleNew(p)}
-                          disabled={isLoading}
-                        >
-                          🆕 {p.isNew ? 'New ON' : 'New OFF'}
-                        </button>
-                        <button
-                          type="button"
-                          className={`toggle-chip ${p.isArchived ? 'active-archive' : ''}`}
-                          onClick={() => handleToggleArchive(p)}
-                          disabled={isLoading}
-                        >
-                          {p.isArchived ? '↩️ Restore' : '📦 Archive'}
-                        </button>
-                        <button
-                          type="button"
-                          className="toggle-chip chip-delete"
-                          onClick={() => handleDeleteProfile(p)}
-                          disabled={isLoading}
-                        >
-                          🗑️ Delete
-                        </button>
+                      <div className="compact-subline">
+                        {p.age} • {p.location || p.city}
                       </div>
                     </div>
                   </div>
-                );
-              })}
-            </div>
-          )
-        )}
 
-        {/* ══ TABLE VIEW (desktop only) ══ */}
-        {viewMode === 'table' && (
-          <div className="admin-table-wrap">
-          <table className="admin-table">
-            <thead>
-              <tr>
-                <th>Profile</th>
-                <th>Tier &amp; Badges</th>
-                <th>Contact</th>
-                <th>Approval</th>
-                <th>Weekly Payment</th>
-                <th style={{ textAlign: 'right' }}>Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filteredProfiles.length === 0 ? (
-                <tr>
-                  <td colSpan={6} style={{ textAlign: 'center', padding: '3rem 1rem', color: '#888' }}>
-                    No profiles found matching this filter or search.
-                  </td>
-                </tr>
-              ) : (
-                filteredProfiles.map((p) => {
-                  const isVip = p.tier.startsWith('VIP');
-                  const isPaid = p.paymentStatus === 'verified';
-                  const isLoading = actionLoadingId === p.id;
+                  {/* Bottom Row: Edit + Quick Icon Toggle Chips */}
+                  <div className="compact-actions-row">
+                    <Link href={`/admin/edit/${p.id}`} className="compact-btn-edit">
+                      Edit
+                    </Link>
 
-                  return (
-                    <tr
-                      key={p.id}
-                      className={`${!p.isApproved ? 'row-unapproved' : ''} ${p.isArchived ? 'row-archived' : ''}`}
+                    {/* Toggle VIP */}
+                    <button
+                      type="button"
+                      className={`icon-action-btn ${isVip ? 'vip-on' : 'vip-off'}`}
+                      onClick={() => handleToggleVip(p)}
+                      disabled={isLoading}
+                      title={isVip ? 'VIP Active (click to remove)' : 'Make VIP'}
+                      aria-label={`Toggle VIP for ${p.name}`}
                     >
-                      {/* Column 1: Profile info & photo */}
-                      <td>
-                        <div className="profile-cell">
-                          <div
-                            className="profile-thumb-wrap"
-                            onClick={() => p.photoUrl && setPreviewPhotoUrl(p.photoUrl)}
-                            title="Click to view full photo"
-                          >
-                            <img
-                              src={p.photoUrl || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&h=120&q=80'}
-                              alt={p.name}
-                              className="profile-thumb"
-                            />
-                          </div>
-                          <div>
-                            <div className="profile-info-name">
-                              <span>{p.name}</span>
-                              <span style={{ fontSize: '0.8rem', color: '#888', fontWeight: 500 }}>
-                                ({p.age} yrs)
-                              </span>
-                            </div>
-                            <div className="profile-info-sub">
-                              📍 {p.location || p.city}
-                            </div>
-                            <div style={{ display: 'flex', gap: '0.3rem', marginTop: '0.35rem' }}>
-                              {p.isNew && <span className="badge-tag badge-new">NEW</span>}
-                              {p.isVerified && <span className="badge-tag badge-verified">VERIFIED</span>}
-                              {p.isArchived && <span className="badge-tag" style={{ background: '#444', color: '#ccc' }}>ARCHIVED</span>}
-                            </div>
-                          </div>
-                        </div>
-                      </td>
+                      ★
+                    </button>
 
-                      {/* Column 2: Tier & Badges */}
-                      <td>
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem', alignItems: 'flex-start' }}>
-                          <span className={`pill ${isVip ? 'pill-vip' : p.tier === 'Premium' ? 'pill-premium' : 'pill-standard'}`}>
-                            {isVip ? '⭐ VIP' : p.tier === 'Premium' ? '💎 Premium' : p.tier}
-                          </span>
-                          {p.isPremium && p.tier !== 'Premium' && (
-                            <span className="pill pill-premium" style={{ fontSize: '0.68rem', padding: '0.15rem 0.4rem' }}>
-                              💎 Premium
-                            </span>
-                          )}
-                          <span style={{ fontSize: '0.72rem', color: '#888' }}>
-                            {isVip ? '25,000shs/wk' : '10,000shs/wk'}
-                          </span>
-                        </div>
-                      </td>
+                    {/* Toggle Boosted / Premium */}
+                    <button
+                      type="button"
+                      className={`icon-action-btn ${isPremium ? 'prem-on' : 'prem-off'}`}
+                      onClick={() => handleTogglePremium(p)}
+                      disabled={isLoading}
+                      title={isPremium ? 'Boosted/Premium Active (click to remove)' : 'Boost / Make Premium'}
+                      aria-label={`Toggle Premium for ${p.name}`}
+                    >
+                      🔥
+                    </button>
 
-                      {/* Column 3: Contact */}
-                      <td>
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
-                          <a
-                            href={`tel:${p.phone}`}
-                            style={{ color: '#fff', fontSize: '0.82rem', display: 'flex', alignItems: 'center', gap: '0.3rem' }}
-                          >
-                            📞 {p.phone}
-                          </a>
-                          <a
-                            href={`https://wa.me/${p.whatsapp}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            style={{ color: '#22C55E', fontSize: '0.82rem', display: 'flex', alignItems: 'center', gap: '0.3rem' }}
-                          >
-                            💬 {p.whatsapp}
-                          </a>
-                        </div>
-                      </td>
+                    {/* Toggle Approved / Verified Live */}
+                    <button
+                      type="button"
+                      className={`icon-action-btn ${p.isApproved ? 'verify-on' : 'verify-off'}`}
+                      onClick={() => handleToggleApproval(p)}
+                      disabled={isLoading}
+                      title={p.isApproved ? 'Live & Approved (click to revoke)' : 'Approve & Make Live'}
+                      aria-label={`Toggle approval for ${p.name}`}
+                    >
+                      V
+                    </button>
 
-                      {/* Column 4: Approval Status */}
-                      <td>
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', alignItems: 'flex-start' }}>
-                          <span className={`pill ${p.isApproved ? 'pill-approved' : 'pill-pending'}`}>
-                            {p.isApproved ? '✅ Approved' : '⏳ Pending'}
-                          </span>
-                          <span style={{ fontSize: '0.72rem', color: '#888' }}>
-                            {p.isApproved ? 'Live in directory' : 'Hidden from public'}
-                          </span>
-                        </div>
-                      </td>
+                    {/* Payment Modal */}
+                    <button
+                      type="button"
+                      className={`icon-action-btn ${isPaid ? 'pay-verified' : 'pay-unverified'}`}
+                      onClick={() => setPaymentModalProfile(p)}
+                      disabled={isLoading}
+                      title={isPaid ? 'Payment Verified (click for details)' : 'Verify Payment'}
+                      aria-label={`Payment details for ${p.name}`}
+                    >
+                      💳
+                    </button>
 
-                      {/* Column 5: Payment Status */}
-                      <td>
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', alignItems: 'flex-start' }}>
-                          <span className={`pill ${isPaid ? 'pill-approved' : p.paymentStatus === 'unpaid' ? 'pill-unpaid' : 'pill-pending'}`}>
-                            {isPaid ? `🟢 Paid (${(p.paymentAmount || (isVip ? 25000 : 10000)).toLocaleString()}shs)` : p.paymentStatus === 'unpaid' ? '🔴 Unpaid' : '🟡 Pending'}
-                          </span>
-                          {p.paymentRef && (
-                            <span style={{ fontSize: '0.74rem', color: '#FFD600', maxWidth: '160px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={p.paymentRef}>
-                              Ref: {p.paymentRef}
-                            </span>
-                          )}
-                          <button
-                            type="button"
-                            className="btn-mini"
-                            style={{ background: '#1c1c1c', border: '1px solid #333', color: '#bbb' }}
-                            onClick={() => setPaymentModalProfile(p)}
-                          >
-                            ⚙️ Details
-                          </button>
-                        </div>
-                      </td>
+                    {/* Archive / Restore */}
+                    <button
+                      type="button"
+                      className="icon-action-btn archive-btn"
+                      onClick={() => handleToggleArchive(p)}
+                      disabled={isLoading}
+                      title={p.isArchived ? 'Restore Profile to Active' : 'Archive Profile'}
+                      aria-label={`Archive ${p.name}`}
+                    >
+                      {p.isArchived ? '↩' : '📦'}
+                    </button>
 
-                      {/* Column 6: Actions Toolbar */}
-                      <td style={{ textAlign: 'right' }}>
-                        <div className="actions-cell" style={{ justifyContent: 'flex-end' }}>
-                          {/* Approve / Revoke */}
-                          <button
-                            type="button"
-                            className={`btn-mini ${p.isApproved ? 'btn-mini-revoke' : 'btn-mini-approve'}`}
-                            onClick={() => handleToggleApproval(p)}
-                            disabled={isLoading}
-                            title={p.isApproved ? 'Revoke Approval' : 'Approve Profile'}
-                          >
-                            {p.isApproved ? 'Revoke' : '✅ Approve'}
-                          </button>
-
-                          {/* Quick Verify Payment */}
-                          <button
-                            type="button"
-                            className={`btn-mini ${isPaid ? 'btn-mini-revoke' : 'btn-mini-approve'}`}
-                            onClick={() => handleQuickVerifyPayment(p)}
-                            disabled={isLoading}
-                            title={isPaid ? 'Mark Payment as Pending' : 'Verify Weekly Payment'}
-                          >
-                            {isPaid ? 'Unverify' : '💳 Verify'}
-                          </button>
-
-                          {/* VIP toggle */}
-                          <button
-                            type="button"
-                            className={`btn-mini btn-mini-vip ${isVip ? 'active' : ''}`}
-                            onClick={() => handleToggleVip(p)}
-                            disabled={isLoading}
-                            title="Toggle VIP Status"
-                          >
-                            ⭐ VIP
-                          </button>
-
-                          {/* Premium toggle */}
-                          <button
-                            type="button"
-                            className={`btn-mini btn-mini-prem ${p.isPremium ? 'active' : ''}`}
-                            onClick={() => handleTogglePremium(p)}
-                            disabled={isLoading}
-                            title="Toggle Premium Status"
-                          >
-                            💎 Prem
-                          </button>
-
-                          {/* New toggle */}
-                          <button
-                            type="button"
-                            className={`btn-mini btn-mini-new ${p.isNew ? 'active' : ''}`}
-                            onClick={() => handleToggleNew(p)}
-                            disabled={isLoading}
-                            title="Toggle New Badge"
-                          >
-                            🆕 New
-                          </button>
-
-                          {/* Archive ("Achieve") toggle */}
-                          <button
-                            type="button"
-                            className="btn-mini btn-mini-archive"
-                            onClick={() => handleToggleArchive(p)}
-                            disabled={isLoading}
-                            title={p.isArchived ? 'Restore Profile to Active' : 'Archive Profile'}
-                          >
-                            {p.isArchived ? '↩️ Restore' : '📦 Archive'}
-                          </button>
-
-                          {/* View Live Profile */}
-                          <Link
-                            href={`/profile/${p.slug || p.id}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="btn-mini"
-                            title="View Public Profile Page"
-                            style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none', background: '#1c1c1e', border: '1px solid #333', color: '#ccc' }}
-                          >
-                            👁️ View
-                          </Link>
-
-                          {/* Edit Full Profile */}
-                          <Link
-                            href={`/admin/edit/${p.id}`}
-                            className="btn-mini btn-mini-edit"
-                            title="Edit Full Profile"
-                            style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none' }}
-                          >
-                            ✏️ Edit
-                          </Link>
-
-                          {/* Delete */}
-                          <button
-                            type="button"
-                            className="btn-mini btn-mini-delete"
-                            onClick={() => handleDeleteProfile(p)}
-                            disabled={isLoading}
-                            title="Delete Profile Permanently"
-                          >
-                            🗑️
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })
-              )}
-            </tbody>
-          </table>
+                    {/* Delete */}
+                    <button
+                      type="button"
+                      className="icon-action-btn delete-btn"
+                      onClick={() => handleDeleteProfile(p)}
+                      disabled={isLoading}
+                      title="Delete Profile Permanently"
+                      aria-label={`Delete ${p.name}`}
+                    >
+                      🗑️
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         )}
 
-        {/* ══ MODAL 3: PAYMENT VERIFICATION QUICK MODAL ══ */}
+        {/* ══ PAYMENT VERIFICATION MODAL ══ */}
         {paymentModalProfile && (
           <div className="modal-overlay" onClick={() => setPaymentModalProfile(null)}>
-            <div className="modal-content" style={{ maxWidth: '480px' }} onClick={(e) => e.stopPropagation()}>
+            <div className="modal-content" style={{ maxWidth: '460px' }} onClick={(e) => e.stopPropagation()}>
               <div className="modal-header">
-                <h3 className="modal-title">
-                  <span>💳 Payment Verification</span>
-                </h3>
-                <button
-                  type="button"
-                  className="modal-close"
-                  onClick={() => setPaymentModalProfile(null)}
-                >
+                <h3 className="modal-title">💳 Payment Verification</h3>
+                <button type="button" className="modal-close" onClick={() => setPaymentModalProfile(null)}>
                   ✕
                 </button>
               </div>
 
               <form onSubmit={handleSavePaymentModal}>
-                <div style={{ background: '#1c1c1c', padding: '1rem', borderRadius: '10px', marginBottom: '1.25rem', border: '1px solid #333' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
-                    <span style={{ color: '#888' }}>Model:</span>
+                <div
+                  style={{
+                    background: '#1b1b1f',
+                    padding: '0.95rem',
+                    borderRadius: '10px',
+                    marginBottom: '1.15rem',
+                    border: '1px solid #2e2e34',
+                    fontSize: '0.86rem',
+                  }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.4rem' }}>
+                    <span style={{ color: '#8e8e93' }}>Model:</span>
                     <strong style={{ color: '#fff' }}>{paymentModalProfile.name}</strong>
                   </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
-                    <span style={{ color: '#888' }}>Listing Tier:</span>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.4rem' }}>
+                    <span style={{ color: '#8e8e93' }}>Listing Tier:</span>
                     <span style={{ color: '#FFD600', fontWeight: 700 }}>{paymentModalProfile.tier}</span>
                   </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
-                    <span style={{ color: '#888' }}>Expected Weekly Fee:</span>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.4rem' }}>
+                    <span style={{ color: '#8e8e93' }}>Expected Weekly Fee:</span>
                     <strong style={{ color: '#22C55E' }}>
                       {paymentModalProfile.tier.startsWith('VIP') ? '25,000shs / week' : '10,000shs / week'}
                     </strong>
                   </div>
                   {paymentModalProfile.paymentRef && (
                     <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                      <span style={{ color: '#888' }}>Submitted Ref / MoMo:</span>
+                      <span style={{ color: '#8e8e93' }}>Submitted Ref / MoMo:</span>
                       <strong style={{ color: '#FFD600' }}>{paymentModalProfile.paymentRef}</strong>
                     </div>
                   )}
                 </div>
 
-                <div className="admin-field" style={{ marginBottom: '1rem' }}>
+                <div className="admin-field" style={{ marginBottom: '0.95rem' }}>
                   <label className="admin-label">Verification Status</label>
                   <select
                     name="paymentStatus"
@@ -1094,17 +794,20 @@ export default function AdminDashboard({ initialProfiles }: AdminDashboardProps)
                   </select>
                 </div>
 
-                <div className="admin-field" style={{ marginBottom: '1rem' }}>
+                <div className="admin-field" style={{ marginBottom: '0.95rem' }}>
                   <label className="admin-label">Amount Received (UGX)</label>
                   <input
                     type="number"
                     name="paymentAmount"
                     className="admin-input"
-                    defaultValue={paymentModalProfile.paymentAmount || (paymentModalProfile.tier.startsWith('VIP') ? 25000 : 10000)}
+                    defaultValue={
+                      paymentModalProfile.paymentAmount ||
+                      (paymentModalProfile.tier.startsWith('VIP') ? 25000 : 10000)
+                    }
                   />
                 </div>
 
-                <div className="admin-field" style={{ marginBottom: '1.5rem' }}>
+                <div className="admin-field" style={{ marginBottom: '1.35rem' }}>
                   <label className="admin-label">Payment Reference / Transaction ID</label>
                   <input
                     type="text"
@@ -1115,7 +818,7 @@ export default function AdminDashboard({ initialProfiles }: AdminDashboardProps)
                   />
                 </div>
 
-                <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.65rem' }}>
                   <button
                     type="button"
                     className="admin-btn admin-btn-secondary"
@@ -1124,7 +827,7 @@ export default function AdminDashboard({ initialProfiles }: AdminDashboardProps)
                     Cancel
                   </button>
                   <button type="submit" className="admin-btn admin-btn-primary">
-                    ✅ Update Payment Status
+                    ✅ Update Payment
                   </button>
                 </div>
               </form>
@@ -1145,14 +848,15 @@ export default function AdminDashboard({ initialProfiles }: AdminDashboardProps)
             className="admin-toast"
             style={{
               borderColor: toastIsError ? '#FF2E55' : '#22C55E',
-              boxShadow: toastIsError ? '0 4px 20px rgba(255,46,85,0.4)' : '0 4px 20px rgba(34,197,94,0.3)',
+              boxShadow: toastIsError
+                ? '0 4px 20px rgba(255,46,85,0.4)'
+                : '0 4px 20px rgba(34,197,94,0.3)',
             }}
           >
             <span>{toastIsError ? '⚠️' : '⚡'}</span>
             <span>{toastMsg}</span>
           </div>
         )}
-
       </div>
     </div>
   );
