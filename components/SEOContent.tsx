@@ -129,6 +129,7 @@ export default function SEOContent() {
 
         {/* City Navigation Tags */}
         <h3
+          id="locations"
           style={{
             fontSize: '1.05rem',
             fontWeight: 700,
@@ -290,6 +291,7 @@ export default function SEOContent() {
 
       {/* Frequently Asked Questions */}
       <div
+        id="faq"
         style={{
           background: 'var(--black-2, #141414)',
           border: '1px solid rgba(255, 255, 255, 0.08)',

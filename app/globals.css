@@ -751,6 +751,80 @@ button { cursor: pointer; font-family: var(--font); }
   text-decoration: none;
 }
 
+/* Refined Sidebar Menu */
+.sidebar-nav-card {
+  background: var(--black-2);
+  border: 1px solid var(--black-5);
+  border-radius: var(--radius-md);
+  padding: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.sidebar-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0.72rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--gray-5);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.sidebar-nav-btn:hover {
+  background: var(--yellow-dim);
+  color: var(--yellow);
+  border-color: rgba(255, 214, 0, 0.25);
+}
+.sidebar-nav-btn.active {
+  background: rgba(255, 214, 0, 0.14);
+  color: var(--yellow);
+  border-color: rgba(255, 214, 0, 0.45);
+  font-weight: 700;
+}
+
+.sidebar-telegram-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.72rem 0.9rem;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #2AABEE 0%, #229ED9 100%);
+  color: #FFFFFF;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(34, 158, 217, 0.35);
+  transition: all var(--transition);
+}
+.sidebar-telegram-btn:hover {
+  color: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(34, 158, 217, 0.5);
+}
+
+.drawer-telegram-btn {
+  background: linear-gradient(135deg, #2AABEE 0%, #229ED9 100%) !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  border-radius: var(--radius-md);
+  margin: 0.75rem 1.2rem 0 !important;
+  padding: 0.72rem 1rem !important;
+  justify-content: center !important;
+  box-shadow: 0 4px 14px rgba(34, 158, 217, 0.35);
+}
+
 /* ─────────────────────────────────────────────────
    PROFILES AREA
 ───────────────────────────────────────────────── */
@@ -1323,11 +1397,7 @@ button { cursor: pointer; font-family: var(--font); }
     grid-template-columns: 1fr;
   }
   .sidebar-left {
-    position: static;
-    max-height: none;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.75rem;
+    display: none;
   }
   .location-widget { display: none; } /* collapsed by default on mobile */
   .sidebar-telegram-box { display: none; } /* hide sidebar telegram on mobile — footer version shown instead */
