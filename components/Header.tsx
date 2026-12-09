@@ -8,7 +8,6 @@ import { usePathname } from 'next/navigation';
 export default function Header() {
   const pathname = usePathname();
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  const [searchTerm, setSearchTerm] = useState('');
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeNav, setActiveNav] = useState<'home' | 'vip' | 'spa' | 'faq' | ''>('home');
 
@@ -48,13 +47,6 @@ export default function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (searchTerm.trim()) {
-      window.location.href = `/?search=${encodeURIComponent(searchTerm.trim())}`;
-    }
-  };
-
   return (
     <>
       {/* ══ DESKTOP HEADER ══ */}
@@ -79,25 +71,6 @@ export default function Header() {
             </Link>
           </div>
 
-          <div className="header-search-wrap">
-            <form className="search-form" role="search" onSubmit={handleSearch} autoComplete="off">
-              <div className="search-field">
-                <svg className="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
-                  <circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/>
-                </svg>
-                <input
-                  type="search"
-                  className="search-input"
-                  placeholder="Search babes or locations…"
-                  aria-label="Search babes or locations"
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                />
-                <button type="submit" className="search-btn">Search</button>
-              </div>
-            </form>
-          </div>
-
           <div className="header-actions">
             <Link className="btn-register" href="/register" title="Register">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -120,12 +93,12 @@ export default function Header() {
               <Link href="/" className={`nav-link ${pathname === '/' ? 'active' : ''}`}>Home</Link>
               <ul className="dropdown-menu">
                 <li className="dropdown-label">Browse Profiles</li>
-                <li><Link href="/#vip-section"><span>⭐ VIP Babes</span></Link></li>
-                <li><Link href="/#all-section"><span>👩 All Babes</span></Link></li>
+                <li><Link href="/#vip-section"><span>⭐ VIP Escorts</span></Link></li>
+                <li><Link href="/#all-section"><span>👩 All Escorts</span></Link></li>
               </ul>
             </li>
-            <li><Link href="/#vip-section" className="nav-link">VIP Babes</Link></li>
-            <li><Link href="/#all-section" className="nav-link">All Babes</Link></li>
+            <li><Link href="/#vip-section" className="nav-link">VIP Escorts</Link></li>
+            <li><Link href="/#all-section" className="nav-link">All Escorts</Link></li>
             <li><Link href="/#about" className="nav-link">About</Link></li>
             <li><Link href="/locations" className={`nav-link ${pathname === '/locations' || pathname.startsWith('/location/') ? 'active' : ''}`}>Locations</Link></li>
           </ul>
@@ -165,28 +138,11 @@ export default function Header() {
           </div>
         </div>
 
-        <div className="mobile-search-bar">
-          <form className="search-form" role="search" onSubmit={handleSearch} autoComplete="off">
-            <div className="search-field">
-              <svg className="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/>
-              </svg>
-              <input
-                type="search"
-                className="search-input"
-                placeholder="Search babes or locations…"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-              />
-            </div>
-          </form>
-        </div>
-
         <nav className="mobile-quick-links" aria-label="Quick links">
           <ul>
             <li><Link href="/">Home</Link></li>
             <li><Link href="/#vip-section">VIP</Link></li>
-            <li><Link href="/#all-section">Babes</Link></li>
+            <li><Link href="/#all-section">Escorts</Link></li>
           </ul>
         </nav>
 

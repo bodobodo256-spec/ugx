@@ -397,11 +397,11 @@ export default function ProfileDetailView({ profile, relatedProfiles }: ProfileD
           </div>
         </div>
 
-        {/* ══ RELATED BABES IN SAME LOCATION ══ */}
+        {/* ══ RELATED ESCORTS IN SAME LOCATION ══ */}
         {relatedProfiles.length > 0 && (
           <section className="detail-related-section">
             <div className="detail-section-head">
-              <h2>More Sexy Babes in {profile.city}</h2>
+              <h2>More Escorts in {profile.city}</h2>
               <Link href={`/location/${encodeURIComponent(profile.city.toLowerCase())}`} className="view-all-link">
                 View all in {profile.city} →
               </Link>

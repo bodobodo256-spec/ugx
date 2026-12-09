@@ -15,19 +15,19 @@ const FAQS = [
       'Use the Locations page to browse escorts by city, or search profiles on the homepage. If you are looking for Kampala escorts, escorts in Kampala, or escorts near you in areas like Kololo, Ntinda, Muyenga, Entebbe, Jinja, or Mbarara, open the matching location page to see available verified Ugandan escorts and contact them directly on WhatsApp or phone.',
   },
   {
-    question: 'How do I hook up with a babe in Uganda?',
+    question: 'How do I hook up with an escort in Uganda?',
     answer:
-      'Simple — browse verified profiles, pick a babe in your city, tap the Call or WhatsApp button and connect immediately. All ladies listed have confirmed phone numbers and are ready to meet. No agencies, no middlemen. Just direct, discreet hookups.',
+      'Simple — browse verified profiles, pick an escort in your city, tap the Call or WhatsApp button and connect immediately. All ladies listed have confirmed phone numbers and are ready to meet. No agencies, no middlemen. Just direct, discreet hookups.',
   },
   {
     question: 'Are these escorts and hookup girls verified?',
     answer:
-      'Yes. All profiles with the VERIFIED badge have been manually reviewed by our team. VIP and Premium babes provide genuine photos, real WhatsApp numbers, and are actively available for hookups, escort appointments, massage sessions, and companionship.',
+      'Yes. All profiles with the VERIFIED badge have been manually reviewed by our team. VIP and Premium escorts provide genuine photos, real WhatsApp numbers, and are actively available for hookups, escort appointments, massage sessions, and companionship.',
   },
   {
-    question: 'Which cities in Uganda have the most escorts and hookup babes?',
+    question: 'Which cities in Uganda have the most verified escorts and companions?',
     answer:
-      'Kampala leads with the most listings — especially in Kololo, Ntinda, Makindye, Kawempe, Kasubi, Muyenga, Munyonyo, Nakasero, and Kabalagala. Entebbe, Jinja, Mbarara, Gulu, Arua, and Lira also have active profiles. New babes join daily across all major towns.',
+      'Kampala leads with the most listings — especially in Kololo, Ntinda, Makindye, Kawempe, Kasubi, Muyenga, Munyonyo, Nakasero, and Kabalagala. Entebbe, Jinja, Mbarara, Gulu, Arua, and Lira also have active profiles. New escorts join daily across all major towns.',
   },
   {
     question: 'Can I find massage and full-package services on Uganda Escorts Hub?',
@@ -37,7 +37,7 @@ const FAQS = [
   {
     question: 'Is the platform discreet and private?',
     answer:
-      'Completely. You can browse all profiles anonymously. No public account is required to view or contact babes. All arrangements are handled directly between you and the lady via private WhatsApp or phone call — fast, discreet, and confidential.',
+      'Completely. You can browse all profiles anonymously. No public account is required to view or contact escorts. All arrangements are handled directly between you and the lady via private WhatsApp or phone call — fast, discreet, and confidential.',
   },
   {
     question: 'How do I register my profile as a companion or escort?',
@@ -174,7 +174,7 @@ export default function SEOContent() {
                 transition: 'all 0.2s ease',
               }}
             >
-              {loc.name} Babes
+              {loc.name} Escorts
             </Link>
           ))}
         </div>
@@ -207,11 +207,11 @@ export default function SEOContent() {
             'Kisaasi Escorts',
             'Kawempe Escorts',
             'Kasubi Escorts',
-            'Entebbe Road Babes',
+            'Entebbe Road Escorts',
             'Kikoni Companions',
-            'Nakasero VIP Babes',
+            'Nakasero VIP Escorts',
             'Bugolobi Companions',
-            'Kabalagala Babes',
+            'Kabalagala Escorts',
           ].map((tag) => (
             <span
               key={tag}
@@ -259,7 +259,7 @@ export default function SEOContent() {
             'Escorts Near Me Kampala',
             'Escorts Near Me Uganda',
             'Verified Escorts UG',
-            'Sexy Babes Uganda',
+            'Sexy Escorts Uganda',
             'Hot Ugandan Girls',
             'Hookup Girls Uganda',
             'Casual Encounters Kampala',
@@ -267,7 +267,7 @@ export default function SEOContent() {
             'No-Strings-Attached Hookups',
             'Affordable Escorts Kampala',
             'VIP Escorts Uganda',
-            'Ebony Sexy Babes',
+            'Ebony Sexy Escorts',
             'Independent Escorts',
             'Discreet Escorts Uganda',
             'Massage Spas & Companions',

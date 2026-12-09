@@ -204,7 +204,7 @@ export default function LocationsPage() {
                     {loc.name} Escorts
                   </h2>
                   <p style={{ color: 'var(--gray-4, #b0b0b0)', fontSize: '0.84rem', lineHeight: 1.55, margin: '0 0 0.8rem 0' }}>
-                    View verified escorts and babes in {loc.name}, Uganda.
+                    View verified escorts in {loc.name}, Uganda.
                   </p>
                   <span style={{ color: '#FFF', fontSize: '0.8rem', fontWeight: 700 }}>
                     View {loc.name} profiles →

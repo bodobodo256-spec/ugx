@@ -237,7 +237,7 @@ export default async function LocationPage({ params }: PageProps) {
                 border: '1px solid rgba(255,214,0,0.3)',
               }}
             >
-              📍 {cityProfiles.length} Babes in {location.name}
+              📍 {cityProfiles.length} Escorts in {location.name}
             </span>
             <Link
               href="/register"
@@ -251,7 +251,7 @@ export default async function LocationPage({ params }: PageProps) {
                 textDecoration: 'none',
               }}
             >
-              + Join as a Babe in {location.name}
+              + Join as an Escort in {location.name}
             </Link>
           </div>
         </header>
@@ -262,7 +262,7 @@ export default async function LocationPage({ params }: PageProps) {
             <section style={{ marginBottom: '2.5rem' }}>
               <div className="tier-heading tier-heading--vip">
                 <span className="tier-count">{vipProfiles.length}</span>
-                <span className="tier-label">⭐ VIP Babes in {location.name}</span>
+                <span className="tier-label">⭐ VIP Escorts in {location.name}</span>
               </div>
               <div className="card-grid card-grid--vip" style={{ marginTop: '1rem' }}>
                 {vipProfiles.map((p, idx) => (
@@ -276,7 +276,7 @@ export default async function LocationPage({ params }: PageProps) {
             <section style={{ marginBottom: '2.5rem' }}>
               <div className="tier-heading tier-heading--standard">
                 <span className="tier-count">{standardProfiles.length}</span>
-                <span className="tier-label">All Babes in {location.name}</span>
+                <span className="tier-label">All Escorts in {location.name}</span>
               </div>
               <div className="card-grid card-grid--standard" style={{ marginTop: '1rem' }}>
                 {standardProfiles.map((p) => (
@@ -298,7 +298,7 @@ export default async function LocationPage({ params }: PageProps) {
               }}
             >
               <h2 style={{ color: '#FFD600', fontSize: '1.25rem', marginBottom: '0.5rem' }}>
-                No babes currently listed in {location.name}
+                No escorts currently listed in {location.name}
               </h2>
               <p style={{ color: 'var(--gray-4, #999)', fontSize: '0.9rem', marginBottom: '1.5rem' }}>
                 Are you a model or companion based in {location.name}? Be the first to register and get prominent visibility!

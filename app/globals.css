@@ -102,55 +102,6 @@ button { cursor: pointer; font-family: var(--font); }
 
 .header-logo a { display: flex; align-items: center; }
 
-/* Search */
-.header-search-wrap { flex: 1; max-width: 480px; margin: 0 1rem; }
-
-.search-form { width: 100%; }
-
-.search-field {
-  display: flex;
-  align-items: center;
-  background: var(--black-4);
-  border: 1.5px solid var(--black-5);
-  border-radius: var(--radius-xl);
-  overflow: hidden;
-  transition: border-color var(--transition), box-shadow var(--transition);
-}
-.search-field:focus-within {
-  border-color: var(--yellow);
-  box-shadow: 0 0 0 3px rgba(255,214,0,0.15);
-}
-
-.search-icon {
-  width: 18px; height: 18px;
-  color: var(--gray-4);
-  flex-shrink: 0;
-  margin-left: 0.9rem;
-}
-
-.search-input {
-  flex: 1;
-  background: transparent;
-  border: none;
-  outline: none;
-  color: var(--white);
-  font-size: 0.875rem;
-  padding: 0.65rem 0.75rem;
-}
-.search-input::placeholder { color: var(--gray-4); }
-
-.search-btn {
-  background: var(--yellow);
-  color: var(--black);
-  border: none;
-  padding: 0.65rem 1.1rem;
-  font-weight: 700;
-  font-size: 0.8rem;
-  transition: background var(--transition);
-  flex-shrink: 0;
-}
-.search-btn:hover { background: var(--yellow-light); }
-
 /* Header action buttons */
 .header-actions { display: flex; align-items: center; gap: 0.6rem; margin-left: auto; flex-shrink: 0; }
 
@@ -290,10 +241,6 @@ button { cursor: pointer; font-family: var(--font); }
 .mobile-menu-btn:hover, .mobile-icon-btn:hover { border-color: var(--yellow); color: var(--yellow); }
 
 .mobile-top-actions { display: flex; gap: 0.5rem; }
-
-.mobile-search-bar { padding: 0 1rem 0.5rem; }
-.mobile-search-bar .search-field { border-radius: var(--radius-md); }
-.mobile-search-bar .search-input { font-size: 0.8rem; padding: 0.5rem 0.6rem; }
 
 /* Mobile quick links */
 .mobile-quick-links {
@@ -580,8 +527,8 @@ button { cursor: pointer; font-family: var(--font); }
   position: relative;
 }
 
-/* Word 3: BABES (Luminous Ugandan 24k Gold Yellow) */
-.brand-babes {
+/* Word 3: ESCORTS (Luminous Ugandan 24k Gold Yellow) */
+.brand-escorts {
   background: linear-gradient(135deg, #FFF9C4 0%, #FFD600 45%, #FFB700 80%, #FF8F00 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -858,12 +805,15 @@ button { cursor: pointer; font-family: var(--font); }
   line-height: 1;
 }
 .tier-description--vip .desc-title {
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--yellow);
-  letter-spacing: 0.04em;
+  font-size: 2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #FFF9C4 0%, #FFD600 45%, #FFB700 80%, #FF8F00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 18px rgba(255, 214, 0, 0.55));
+  letter-spacing: 0.02em;
   text-transform: uppercase;
-  margin-bottom: 0.15rem;
+  margin-bottom: 0.35rem;
 }
 .tier-description--vip .desc-text {
   font-size: 0.8rem;
@@ -910,6 +860,7 @@ button { cursor: pointer; font-family: var(--font); }
   border-radius: 20px;
 }
 .tier-label { font-size: 1rem; font-weight: 700; color: var(--white); }
+.tier-heading--vip .tier-label { color: var(--yellow); font-size: 1.2rem; }
 .tier-heading--standard { margin-top: 2rem; }
 
 /* ─────────────────────────────────────────────────

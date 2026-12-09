@@ -30,8 +30,8 @@ export default function Footer() {
             <div className="footer-col">
               <h4>Browse</h4>
               <ul>
-                <li><Link href="/#vip-section">VIP Babes</Link></li>
-                <li><Link href="/#all-section">All Babes</Link></li>
+                <li><Link href="/#vip-section">VIP Escorts</Link></li>
+                <li><Link href="/#all-section">All Escorts</Link></li>
                 <li><Link href="/register">Register</Link></li>
               </ul>
             </div>
@@ -88,7 +88,7 @@ export default function Footer() {
             Join our Telegram Channel →
           </a>
           <p style={{ color: 'var(--gray-4,#a0aec0)', fontSize: '0.75rem', marginTop: '0.4rem' }}>
-            Hot new babes, real-time updates &amp; direct hookup announcements
+            Hot new escorts, real-time updates &amp; direct hookup announcements
           </p>
         </div>
 

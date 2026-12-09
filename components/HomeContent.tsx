@@ -138,7 +138,7 @@ export default function HomeContent({ profiles, initialCity = '' }: HomeContentP
               <h1 className="hero-title hero-title--uganda" id="hero-title">
                 <span className="brand-word brand-uganda">Uganda</span>
                 <span className="brand-word brand-sexy">Escorts</span>
-                <span className="brand-word brand-babes">Hub</span>
+                <span className="brand-word brand-escorts">Hub</span>
               </h1>
               <h2 style={{ fontSize: '0.95rem', fontWeight: 600, color: 'var(--gray-4, #b0b0b0)', textAlign: 'center', marginTop: '0.5rem', marginBottom: '0.75rem', letterSpacing: '0.02em' }}>
                 Find <strong style={{ color: '#FFD600' }}>Kampala Escorts</strong>, <strong style={{ color: '#FFF' }}>Uganda Escorts</strong> &amp; <strong style={{ color: '#FF2E55' }}>Escorts Near You</strong>
@@ -248,17 +248,14 @@ export default function HomeContent({ profiles, initialCity = '' }: HomeContentP
                   </div>
                 )}
 
-                {/* ── VIP BABES SECTION ── */}
+                {/* ── HOT VIP ESCORTS SECTION ── */}
                 <div className="tier-heading tier-heading--vip" id="vip-section">
                   <span className="tier-count">{vipProfiles.length}</span>
-                  <span className="tier-label">⭐ VIP Babes</span>
+                  <span className="tier-label">⭐ HOT VIP ESCORTS</span>
                 </div>
 
                 <div className="tier-description--vip">
-                  <div className="desc-title">✦ The Elite Experience</div>
-                  <div className="desc-text">
-                    Uganda's most <em>captivating &amp; verified</em> ladies — premium photos, direct contact, and <em>unforgettable encounters</em> guaranteed.
-                  </div>
+                  <div className="desc-title">HOT VIP ESCORTS</div>
                 </div>
 
                 {vipProfiles.length > 0 ? (
@@ -268,13 +265,13 @@ export default function HomeContent({ profiles, initialCity = '' }: HomeContentP
                     ))}
                   </div>
                 ) : (
-                  <p style={{ color: 'var(--gray-4)', padding: '1rem 0' }}>No VIP babes match your filter.</p>
+                  <p style={{ color: 'var(--gray-4)', padding: '1rem 0' }}>No VIP escorts match your filter.</p>
                 )}
 
-                {/* ── ALL BABES SECTION ── */}
+                {/* ── ALL ESCORTS SECTION ── */}
                 <div className="tier-heading tier-heading--standard" id="all-section" style={{ marginTop: '2.5rem' }}>
                   <span className="tier-count">{standardProfiles.length}</span>
-                  <span className="tier-label">All Babes</span>
+                  <span className="tier-label">All Escorts</span>
                 </div>
 
                 <div className="tier-description--standard">
@@ -290,7 +287,7 @@ export default function HomeContent({ profiles, initialCity = '' }: HomeContentP
                     ))}
                   </div>
                 ) : (
-                  <p style={{ color: 'var(--gray-4)', padding: '1rem 0' }}>No babes match your filter.</p>
+                  <p style={{ color: 'var(--gray-4)', padding: '1rem 0' }}>No escorts match your filter.</p>
                 )}
 
                 {/* Load More Button */}
@@ -300,7 +297,7 @@ export default function HomeContent({ profiles, initialCity = '' }: HomeContentP
                       className="btn-load-more"
                       onClick={() => setVisibleStandardCount((prev) => prev + 4)}
                     >
-                      Load More Babes
+                      Load More Escorts
                     </button>
                   </div>
                 )}
