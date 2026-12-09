@@ -805,15 +805,51 @@ button { cursor: pointer; font-family: var(--font); }
   line-height: 1;
 }
 .tier-description--vip .desc-title {
-  font-size: 2rem;
-  font-weight: 800;
-  background: linear-gradient(135deg, #FFF9C4 0%, #FFD600 45%, #FFB700 80%, #FF8F00 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 18px rgba(255, 214, 0, 0.55));
-  letter-spacing: 0.02em;
+  font-family: var(--font-display), 'Playfair Display', Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   margin-bottom: 0.35rem;
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(
+    110deg,
+    #a16207 0%,
+    #d4a017 10%,
+    #f7e98e 22%,
+    #fff8c6 30%,
+    #f7e98e 38%,
+    #d4a017 50%,
+    #f7e98e 62%,
+    #fff8c6 70%,
+    #f7e98e 78%,
+    #d4a017 90%,
+    #a16207 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: vipGoldShimmer 3.2s linear infinite;
+  filter: drop-shadow(0 0 10px rgba(255, 214, 0, 0.45)) drop-shadow(0 2px 18px rgba(212, 160, 23, 0.35));
+}
+
+@keyframes vipGoldShimmer {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: 0% center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tier-description--vip .desc-title {
+    animation: none;
+    background-position: 0% center;
+  }
 }
 .tier-description--vip .desc-text {
   font-size: 0.8rem;

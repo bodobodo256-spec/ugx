@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter } from 'next/font/google';
+import { Inter, Playfair_Display } from 'next/font/google';
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -12,6 +12,13 @@ const inter = Inter({
   subsets: ['latin'],
   display: 'swap',
   weight: ['300', '400', '500', '600', '700', '800', '900'],
+});
+
+const playfair = Playfair_Display({
+  subsets: ['latin'],
+  display: 'swap',
+  weight: ['700', '800', '900'],
+  variable: '--font-display',
 });
 
 export const viewport: Viewport = {
@@ -141,7 +148,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en-US" className={inter.className}>
+    <html lang="en-US" className={`${inter.className} ${playfair.variable}`}>
       <head>
         <meta
           name="google-site-verification"
