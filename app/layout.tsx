@@ -32,18 +32,21 @@ const baseUrl = getBaseUrl();
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: 'Uganda Escorts in Kampala – Verified Ugandan Escorts Near Me',
+    default: 'Uganda Escorts Hub – Uganda Escorts in Kampala & Near Me',
     template: '%s | Uganda Escorts Hub',
   },
   description:
-    'Uganda Escorts in Kampala and across Uganda. Browse verified Ugandan escorts near you, find escorts in Kampala, Entebbe, Jinja and more, and contact real profiles directly.',
+    'Uganda Escorts Hub connects you with verified Ugandan escorts in Kampala, Entebbe, Jinja, Mbarara and across Uganda. Browse real profiles and contact directly.',
   keywords: SITE_CONFIG.keywords,
   authors: [{ name: 'Uganda Escorts Hub', url: baseUrl }],
   creator: 'Uganda Escorts Hub',
   publisher: 'Uganda Escorts Hub',
   applicationName: 'Uganda Escorts Hub',
+  appleWebApp: {
+    title: 'Uganda Escorts Hub',
+  },
   alternates: {
-    canonical: baseUrl,
+    canonical: `${baseUrl}/`,
   },
   robots: {
     index: true,
@@ -57,10 +60,10 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: 'Uganda Escorts in Kampala – Verified Ugandan Escorts Near Me',
+    title: 'Uganda Escorts Hub – Uganda Escorts in Kampala & Near Me',
     description:
-      'Uganda Escorts in Kampala and across Uganda. Browse verified Ugandan escorts near you and find escorts in Kampala, Entebbe, Jinja and more.',
-    url: baseUrl,
+      'Uganda Escorts Hub connects you with verified Ugandan escorts in Kampala, Entebbe, Jinja and across Uganda.',
+    url: `${baseUrl}/`,
     siteName: 'Uganda Escorts Hub',
     images: [
       {
@@ -75,9 +78,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Uganda Escorts in Kampala – Verified Ugandan Escorts Near Me',
+    title: 'Uganda Escorts Hub – Uganda Escorts in Kampala & Near Me',
     description:
-      'Find Uganda escorts in Kampala and Ugandan escorts near you. Browse verified profiles across Uganda with direct contact.',
+      'Uganda Escorts Hub — find verified Uganda escorts in Kampala and across Uganda with direct contact.',
     images: [`${baseUrl}/logo.png`],
   },
   icons: {
@@ -108,26 +111,7 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  // 1. Google Search Central official WebSite structured data (Site Name signal)
-  // IMPORTANT: Do NOT put the subdomain URL in alternateName — Google will use it as the name fallback.
-  const websiteStructuredData = {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    '@id': `${baseUrl}/#website`,
-    name: 'Uganda Escorts Hub',
-    alternateName: 'Uganda Escorts Hub',
-    url: `${baseUrl}/`,
-    publisher: {
-      '@id': `${baseUrl}/#organization`,
-    },
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: `${baseUrl}/?search={search_term_string}`,
-      'query-input': 'required name=search_term_string',
-    },
-  };
-
-  // 2. Organization structured data with logo (Google Brand & Logo signal)
+  // Organization structured data with logo (Google Brand & Logo signal)
   const organizationStructuredData = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -144,38 +128,12 @@ export default function RootLayout({
     image: `${baseUrl}/logo.png`,
     description:
       'Uganda Escorts Hub is a directory for Uganda escorts, Kampala escorts, and verified Ugandan escorts near you across Uganda.',
-    sameAs: [`${baseUrl}/`],
   };
 
   return (
     <html lang="en-US" className={`${inter.className} ${playfair.variable}`}>
       <head>
-        <meta
-          name="google-site-verification"
-          content="lOnsBTJ9zIpgxh4z4asb_qE-DfAOkGDjiFXu0aPgMAM"
-        />
-        <meta
-          name="google-site-verification"
-          content="DnvygG6G-4p43JBIRk4YBzoUjvi5QfxkZjPaDSV_LO8"
-        />
-        <meta name="application-name" content="Uganda Escorts Hub" />
-        <meta name="apple-mobile-web-app-title" content="Uganda Escorts Hub" />
-        <meta property="og:site_name" content="Uganda Escorts Hub" />
-
-        {/* Google Favicon Crawler Requirements (48x48 multiple + /favicon.ico) */}
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
-        <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
-        <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-        <link rel="shortcut icon" href="/favicon.ico" />
-
-        {/* Primary WebSite Schema for Google Site Names */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteStructuredData) }}
-        />
-        {/* Organization Schema for Logo */}
+        {/* Organization Schema for Brand & Logo */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationStructuredData) }}

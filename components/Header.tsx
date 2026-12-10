@@ -62,9 +62,9 @@ export default function Header() {
             <Link href="/" title="Uganda Escorts Hub" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', textDecoration: 'none' }}>
               <Image src="/logo.png" alt="Uganda Escorts Hub Logo" width={38} height={38} style={{ borderRadius: '50%', flexShrink: 0 }} />
               <div className="logo-text">
-                <span className="logo-ug">Uganda</span>
+                <span className="logo-ug">Uganda</span>{' '}
                 <span className="logo-sb">
-                  <span style={{ color: '#FF2E55', fontStyle: 'italic', marginRight: '4px' }}>Escorts</span>
+                  <span style={{ color: '#FF2E55', fontStyle: 'italic' }}>Escorts</span>{' '}
                   <span style={{ color: '#FFD600' }}>Hub</span>
                 </span>
               </div>
@@ -123,9 +123,9 @@ export default function Header() {
             <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', textDecoration: 'none' }}>
               <Image src="/logo.png" alt="Uganda Escorts Hub Logo" width={30} height={30} style={{ borderRadius: '50%', flexShrink: 0 }} />
               <div className="logo-text">
-                <span className="logo-ug">Uganda</span>
+                <span className="logo-ug">Uganda</span>{' '}
                 <span className="logo-sb">
-                  <span style={{ color: '#FF2E55', fontStyle: 'italic', marginRight: '3px' }}>Escorts</span>
+                  <span style={{ color: '#FF2E55', fontStyle: 'italic' }}>Escorts</span>{' '}
                   <span style={{ color: '#FFD600' }}>Hub</span>
                 </span>
               </div>
@@ -153,9 +153,9 @@ export default function Header() {
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <Image src="/logo.png" alt="Uganda Escorts Hub Logo" width={32} height={32} style={{ borderRadius: '50%', flexShrink: 0 }} />
                 <div className="logo-text" style={{ fontSize: '1.2rem' }}>
-                  <span className="logo-ug">Uganda</span>
+                  <span className="logo-ug">Uganda</span>{' '}
                   <span className="logo-sb">
-                    <span style={{ color: '#FF2E55', fontStyle: 'italic', marginRight: '3px' }}>Escorts</span>
+                    <span style={{ color: '#FF2E55', fontStyle: 'italic' }}>Escorts</span>{' '}
                     <span style={{ color: '#FFD600' }}>Hub</span>
                   </span>
                 </div>

@@ -3,7 +3,7 @@ import type { MetadataRoute } from 'next';
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Uganda Escorts Hub',
-    short_name: 'Escorts Hub',
+    short_name: 'Uganda Escorts Hub',
     description:
       "Uganda's #1 adult platform for verified escorts, hookups, and companions in Kampala and across Uganda.",
     start_url: '/',

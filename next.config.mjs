@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Emit <title>, <meta property="og:site_name">, and <link rel="canonical"> directly in <head>
+  // rather than streaming them into <body>, so search crawlers always see them in initial HTML.
+  htmlLimitedBots: /.*/,
   // Increase Server Action body size limit (default is 1MB in Next.js 15).
   // Profile registrations can include a compressed photo (~500KB–2MB).
   experimental: {

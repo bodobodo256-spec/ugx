@@ -105,8 +105,9 @@ export default function LocationsPage() {
     url: pageUrl,
     isPartOf: {
       '@type': 'WebSite',
+      '@id': `${baseUrl}/#website`,
       name: 'Uganda Escorts Hub',
-      url: baseUrl,
+      url: `${baseUrl}/`,
     },
   };
 

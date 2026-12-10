@@ -136,8 +136,8 @@ export default function HomeContent({ profiles, initialCity = '' }: HomeContentP
             {/* ══ HERO SECTION ══ */}
             <section className="profiles-hero profiles-hero--compact" aria-labelledby="hero-title" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
               <h1 className="hero-title hero-title--uganda" id="hero-title">
-                <span className="brand-word brand-uganda">Uganda</span>
-                <span className="brand-word brand-sexy">Escorts</span>
+                <span className="brand-word brand-uganda">Uganda</span>{' '}
+                <span className="brand-word brand-sexy">Escorts</span>{' '}
                 <span className="brand-word brand-escorts">Hub</span>
               </h1>
               <h2 style={{ fontSize: '0.95rem', fontWeight: 600, color: 'var(--gray-4, #b0b0b0)', textAlign: 'center', marginTop: '0.5rem', marginBottom: '0.75rem', letterSpacing: '0.02em' }}>

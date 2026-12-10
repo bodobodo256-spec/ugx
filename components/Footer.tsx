@@ -17,9 +17,9 @@ export default function Footer() {
                 style={{ borderRadius: '50%', flexShrink: 0 }}
               />
               <div className="logo-text footer-logo" style={{ marginBottom: 0 }}>
-                <span className="logo-ug">Uganda</span>
+                <span className="logo-ug">Uganda</span>{' '}
                 <span className="logo-sb">
-                  <span style={{ color: '#FF2E55', fontStyle: 'italic', marginRight: '4px' }}>Escorts</span>
+                  <span style={{ color: '#FF2E55', fontStyle: 'italic' }}>Escorts</span>{' '}
                   <span style={{ color: '#FFD600' }}>Hub</span>
                 </span>
               </div>
