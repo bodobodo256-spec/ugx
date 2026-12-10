@@ -790,65 +790,96 @@ button { cursor: pointer; font-family: var(--font); }
   margin-bottom: 0.5rem;
 }
 
-/* VIP Description — text sits directly on the page background (no tab chrome) */
+/* VIP Description — centered ornamental Cinzel Decorative title matching reference */
 .tier-description--vip {
-  margin-bottom: 0.85rem;
+  margin: 0.4rem 0 1.4rem;
+  padding: 0.5rem 0 0.25rem;
   position: relative;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(28px) scale(0.97);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
 }
-.tier-description--vip::before {
-  content: '✦';
-  position: absolute;
-  top: -10px; right: 16px;
-  font-size: 3rem;
-  color: rgba(255,214,0,0.06);
-  pointer-events: none;
-  line-height: 1;
+.tier-description--vip.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
 }
 .tier-description--vip .desc-title {
-  font-family: var(--font-display), 'Playfair Display', Georgia, serif;
-  font-size: clamp(2rem, 5vw, 3.2rem);
-  font-weight: 900;
-  line-height: 1.05;
+  font-family: var(--font-vip-decorative), 'Cinzel Decorative', Georgia, serif;
+  font-size: clamp(1.65rem, 4.6vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.12;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.65rem;
   position: relative;
   display: inline-block;
   background: linear-gradient(
-    110deg,
-    #a16207 0%,
-    #d4a017 10%,
-    #f7e98e 22%,
-    #fff8c6 30%,
-    #f7e98e 38%,
-    #d4a017 50%,
-    #f7e98e 62%,
-    #fff8c6 70%,
-    #f7e98e 78%,
-    #d4a017 90%,
-    #a16207 100%
+    180deg,
+    #fff3b0 0%,
+    #ffd633 42%,
+    #f5a600 78%,
+    #d47f00 100%
   );
-  background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  animation: vipGoldShimmer 3.2s linear infinite;
-  filter: drop-shadow(0 0 10px rgba(255, 214, 0, 0.45)) drop-shadow(0 2px 18px rgba(212, 160, 23, 0.35));
+  filter: drop-shadow(0 0 14px rgba(255, 196, 0, 0.38)) drop-shadow(0 2px 10px rgba(0, 0, 0, 0.75));
+}
+.tier-description--vip .desc-title .vip-cap {
+  font-size: 1.18em;
 }
 
-@keyframes vipGoldShimmer {
-  0% {
-    background-position: 200% center;
-  }
-  100% {
-    background-position: 0% center;
-  }
+/* Ornamental gold divider: ────── ◆ ────── */
+.vip-ornament-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  max-width: 420px;
+  margin: 0 auto;
+}
+.vip-ornament-line {
+  flex: 1;
+  height: 1.5px;
+  background: linear-gradient(90deg, rgba(229, 168, 0, 0.25) 0%, #e5a800 50%, #ffd028 100%);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+}
+.vip-ornament-line--right {
+  background: linear-gradient(90deg, #ffd028 0%, #e5a800 50%, rgba(229, 168, 0, 0.25) 100%);
+  transform-origin: left center;
+}
+.tier-description--vip.is-visible .vip-ornament-line {
+  transform: scaleX(1);
+}
+.vip-ornament-diamond {
+  width: 10px;
+  height: 10px;
+  background: linear-gradient(135deg, #ffe875 0%, #ffc400 55%, #e59400 100%);
+  transform: rotate(45deg) scale(0);
+  box-shadow: 0 0 12px rgba(255, 200, 0, 0.65);
+  flex-shrink: 0;
+  transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.12s;
+}
+.tier-description--vip.is-visible .vip-ornament-diamond {
+  transform: rotate(45deg) scale(1);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tier-description--vip .desc-title {
-    animation: none;
-    background-position: 0% center;
+  .tier-description--vip,
+  .vip-ornament-line,
+  .vip-ornament-diamond {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .vip-ornament-diamond {
+    transform: rotate(45deg) scale(1);
   }
 }
 .tier-description--vip .desc-text {

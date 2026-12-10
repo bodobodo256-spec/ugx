@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import ProfileCard from '@/components/ProfileCard';
@@ -50,6 +50,40 @@ export default function HomeContent({ profiles, initialCity = '' }: HomeContentP
     searchParams.get('filter') === 'spa' ? 'spa' : 'all'
   );
   const [visibleStandardCount, setVisibleStandardCount] = useState(4);
+  const vipTitleRef = useRef<HTMLDivElement | null>(null);
+  const [isVipTitleVisible, setIsVipTitleVisible] = useState(false);
+
+  useEffect(() => {
+    const el = vipTitleRef.current;
+    if (!el) return;
+
+    if (typeof IntersectionObserver === 'undefined') {
+      setIsVipTitleVisible(true);
+      return;
+    }
+
+    let observer: IntersectionObserver | null = null;
+    const rafId = requestAnimationFrame(() => {
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              setIsVipTitleVisible(true);
+              observer?.disconnect();
+              break;
+            }
+          }
+        },
+        { threshold: 0.1, rootMargin: '0px 0px -20px 0px' }
+      );
+      observer.observe(el);
+    });
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      observer?.disconnect();
+    };
+  }, []);
 
   useEffect(() => {
     const syncState = () => {
@@ -254,8 +288,20 @@ export default function HomeContent({ profiles, initialCity = '' }: HomeContentP
                   <span className="tier-label">⭐ HOT VIP ESCORTS</span>
                 </div>
 
-                <div className="tier-description--vip">
-                  <div className="desc-title">HOT VIP ESCORTS</div>
+                <div
+                  ref={vipTitleRef}
+                  className={`tier-description--vip ${isVipTitleVisible ? 'is-visible' : ''}`}
+                >
+                  <div className="desc-title">
+                    <span className="vip-cap">H</span>OT{' '}
+                    <span className="vip-cap">V</span>IP{' '}
+                    <span className="vip-cap">E</span>SCORTS
+                  </div>
+                  <div className="vip-ornament-divider" aria-hidden="true">
+                    <span className="vip-ornament-line" />
+                    <span className="vip-ornament-diamond" />
+                    <span className="vip-ornament-line vip-ornament-line--right" />
+                  </div>
                 </div>
 
                 {vipProfiles.length > 0 ? (

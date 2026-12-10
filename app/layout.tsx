@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Playfair_Display } from 'next/font/google';
+import { Inter, Playfair_Display, Cinzel_Decorative } from 'next/font/google';
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -19,6 +19,13 @@ const playfair = Playfair_Display({
   display: 'swap',
   weight: ['700', '800', '900'],
   variable: '--font-display',
+});
+
+const cinzelDecorative = Cinzel_Decorative({
+  subsets: ['latin'],
+  display: 'swap',
+  weight: ['700', '900'],
+  variable: '--font-vip-decorative',
 });
 
 export const viewport: Viewport = {
@@ -131,7 +138,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en-US" className={`${inter.className} ${playfair.variable}`}>
+    <html lang="en-US" className={`${inter.className} ${playfair.variable} ${cinzelDecorative.variable}`}>
       <head>
         {/* Organization Schema for Brand & Logo */}
         <script
