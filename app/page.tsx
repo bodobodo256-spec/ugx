@@ -10,17 +10,17 @@ const baseUrl = getBaseUrl();
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Uganda Escorts Hub – Uganda Escorts in Kampala & Near Me',
+    absolute: 'Uganda Escorts & Kampala Escorts | Uganda Escorts Hub',
   },
   description:
-    'Uganda Escorts Hub connects you with verified Ugandan escorts in Kampala, Entebbe, Jinja, Mbarara and across Uganda. Browse real profiles and contact directly.',
+    'Find verified Uganda escorts and Kampala escorts on Uganda Escorts Hub. Real photos, VIP companions & direct WhatsApp or call across Uganda.',
   alternates: {
     canonical: `${baseUrl}/`,
   },
   openGraph: {
-    title: 'Uganda Escorts Hub – Uganda Escorts in Kampala & Near Me',
+    title: 'Uganda Escorts & Kampala Escorts | Uganda Escorts Hub',
     description:
-      'Uganda Escorts Hub connects you with verified Ugandan escorts in Kampala, Entebbe, Jinja and across Uganda.',
+      'Find verified Uganda escorts and Kampala escorts on Uganda Escorts Hub. Real photos, VIP companions & direct WhatsApp or call across Uganda.',
     url: `${baseUrl}/`,
     siteName: 'Uganda Escorts Hub',
     type: 'website',
@@ -36,9 +36,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Uganda Escorts Hub – Uganda Escorts in Kampala & Near Me',
+    title: 'Uganda Escorts & Kampala Escorts | Uganda Escorts Hub',
     description:
-      'Uganda Escorts Hub — find verified Uganda escorts in Kampala and across Uganda with direct contact.',
+      'Find verified Uganda escorts and Kampala escorts on Uganda Escorts Hub. Real photos, VIP companions & direct WhatsApp or call across Uganda.',
     images: [`${baseUrl}/logo.png`],
   },
 };

@@ -283,12 +283,8 @@ export default function HomeContent({ profiles, initialCity = '' }: HomeContentP
                 )}
 
                 {/* ── HOT VIP ESCORTS SECTION ── */}
-                <div className="tier-heading tier-heading--vip" id="vip-section">
-                  <span className="tier-count">{vipProfiles.length}</span>
-                  <span className="tier-label">⭐ HOT VIP ESCORTS</span>
-                </div>
-
                 <div
+                  id="vip-section"
                   ref={vipTitleRef}
                   className={`tier-description--vip ${isVipTitleVisible ? 'is-visible' : ''}`}
                 >
