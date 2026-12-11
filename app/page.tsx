@@ -10,17 +10,17 @@ const baseUrl = getBaseUrl();
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Uganda Escorts & Kampala Escorts | Uganda Escorts Hub',
+    absolute: 'Kampala Escorts & VIP Companions | Uganda Escorts Hub',
   },
   description:
-    'Find verified Uganda escorts and Kampala escorts on Uganda Escorts Hub. Real photos, VIP companions & direct WhatsApp or call across Uganda.',
+    'Find verified Uganda escorts in Kampala, Entebbe, Jinja & Mbarara. Browse real photos, VIP profiles, and direct WhatsApp or call — discreet & 18+.',
   alternates: {
     canonical: `${baseUrl}/`,
   },
   openGraph: {
-    title: 'Uganda Escorts & Kampala Escorts | Uganda Escorts Hub',
+    title: 'Kampala Escorts & VIP Companions | Uganda Escorts Hub',
     description:
-      'Find verified Uganda escorts and Kampala escorts on Uganda Escorts Hub. Real photos, VIP companions & direct WhatsApp or call across Uganda.',
+      'Find verified Uganda escorts in Kampala, Entebbe, Jinja & Mbarara. Browse real photos, VIP profiles, and direct WhatsApp or call — discreet & 18+.',
     url: `${baseUrl}/`,
     siteName: 'Uganda Escorts Hub',
     type: 'website',
@@ -36,9 +36,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Uganda Escorts & Kampala Escorts | Uganda Escorts Hub',
+    title: 'Kampala Escorts & VIP Companions | Uganda Escorts Hub',
     description:
-      'Find verified Uganda escorts and Kampala escorts on Uganda Escorts Hub. Real photos, VIP companions & direct WhatsApp or call across Uganda.',
+      'Find verified Uganda escorts in Kampala, Entebbe, Jinja & Mbarara. Browse real photos, VIP profiles, and direct WhatsApp or call — discreet & 18+.',
     images: [`${baseUrl}/logo.png`],
   },
 };
