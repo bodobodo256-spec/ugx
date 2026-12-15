@@ -4,8 +4,9 @@ import { getDb, ensureD1Schema } from '@/db/index';
 import { profiles, type Profile, type NewProfile } from '@/db/schema';
 import { desc, eq } from 'drizzle-orm';
 import { revalidatePath } from 'next/cache';
+import { isAdminRequest, ADMIN_UNAUTHORIZED } from '@/lib/admin-auth';
 
-// â”€â”€â”€ helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ──── helpers ────────────────────────────────────────────────────────────────
 
 function toSlug(name: string) {
   return (
@@ -16,9 +17,23 @@ function toSlug(name: string) {
   );
 }
 
+const ALLOWED_MEDIA_EXTENSIONS = /\.(jpe?g|png|webp|gif|mp4|webm|mov|m4v|3gp)$/i;
+const MAX_IMAGE_BYTES = 10 * 1024 * 1024; // 10 MB
+const MAX_VIDEO_BYTES = 100 * 1024 * 1024; // 100 MB
+
 export async function uploadMedia(file: File, folder: string): Promise<string | null> {
   if (!file || file.size === 0) return null;
   try {
+    // Server-side validation: extension whitelist + size caps.
+    const isVideoType = file.type?.startsWith('video/') || /\.(mp4|webm|mov|m4v|3gp)$/i.test(file.name);
+    if (!ALLOWED_MEDIA_EXTENSIONS.test(file.name)) {
+      console.warn('[uploadMedia] Rejected file type:', file.name);
+      return null;
+    }
+    if (file.size > (isVideoType ? MAX_VIDEO_BYTES : MAX_IMAGE_BYTES)) {
+      console.warn('[uploadMedia] Rejected oversized file:', file.name, file.size);
+      return null;
+    }
     const { S3Client, PutObjectCommand } = await import('@aws-sdk/client-s3');
 
     const r2AccountId = process.env.R2_ACCOUNT_ID || process.env.CLOUDFLARE_ACCOUNT_ID;
@@ -71,7 +86,7 @@ export async function uploadMedia(file: File, folder: string): Promise<string | 
 }
 
 
-// â”€â”€â”€ Public: createProfile (from registration page) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ──── Public: createProfile (from registration page) ─────────────────────────
 
 export async function createProfile(formData: FormData): Promise<
   { success: true; slug: string } | { success: false; error: string }
@@ -198,7 +213,7 @@ export async function createProfile(formData: FormData): Promise<
   }
 }
 
-// â”€â”€â”€ Public: getProfiles (active & approved only) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ──── Public: getProfiles (active & approved only) ───────────────────────────
 
 export async function getProfiles(): Promise<Profile[]> {
   try {
@@ -213,10 +228,11 @@ export async function getProfiles(): Promise<Profile[]> {
   }
 }
 
-// â”€â”€â”€ Admin: getAdminProfiles (all profiles) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ──── Admin: getAdminProfiles (all profiles) ─────────────────────────────────
 
 export async function getAdminProfiles(): Promise<Profile[]> {
   try {
+    if (!(await isAdminRequest())) return [];
     try { await ensureD1Schema(); } catch {}
     const db = getDb();
     return await db.select().from(profiles).orderBy(desc(profiles.createdAt));
@@ -226,7 +242,7 @@ export async function getAdminProfiles(): Promise<Profile[]> {
   }
 }
 
-// â”€â”€â”€ Admin: getProfileById â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ──── Admin: getProfileById ──────────────────────────────────────────────────
 
 export async function getProfileById(id: number): Promise<Profile | null> {
   try {
@@ -259,10 +275,11 @@ export async function getProfileByIdOrSlug(idOrSlug: string | number): Promise<P
   return getProfileBySlug(String(idOrSlug).trim());
 }
 
-// â”€â”€â”€ Admin: Toggle Actions â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ──── Admin: Toggle Actions ─────────────────────────────────────────────────
 
 export async function toggleProfileApproval(id: number, isApproved: boolean) {
   try {
+    if (!(await isAdminRequest())) return ADMIN_UNAUTHORIZED;
     const db = getDb();
     await db.update(profiles).set({ isApproved }).where(eq(profiles.id, id));
     revalidatePath('/');
@@ -276,6 +293,7 @@ export async function toggleProfileApproval(id: number, isApproved: boolean) {
 
 export async function toggleProfileArchive(id: number, isArchived: boolean) {
   try {
+    if (!(await isAdminRequest())) return ADMIN_UNAUTHORIZED;
     const db = getDb();
     await db.update(profiles).set({ isArchived }).where(eq(profiles.id, id));
     revalidatePath('/');
@@ -289,6 +307,7 @@ export async function toggleProfileArchive(id: number, isArchived: boolean) {
 
 export async function toggleProfileVip(id: number, isVip: boolean) {
   try {
+    if (!(await isAdminRequest())) return ADMIN_UNAUTHORIZED;
     const db = getDb();
     await db.update(profiles).set({ tier: isVip ? 'VIP' : 'Standard' }).where(eq(profiles.id, id));
     revalidatePath('/');
@@ -302,6 +321,7 @@ export async function toggleProfileVip(id: number, isVip: boolean) {
 
 export async function toggleProfilePremium(id: number, isPremium: boolean) {
   try {
+    if (!(await isAdminRequest())) return ADMIN_UNAUTHORIZED;
     const db = getDb();
     await db.update(profiles).set({ isPremium }).where(eq(profiles.id, id));
     revalidatePath('/');
@@ -315,6 +335,7 @@ export async function toggleProfilePremium(id: number, isPremium: boolean) {
 
 export async function toggleProfileNew(id: number, isNew: boolean) {
   try {
+    if (!(await isAdminRequest())) return ADMIN_UNAUTHORIZED;
     const db = getDb();
     await db.update(profiles).set({ isNew }).where(eq(profiles.id, id));
     revalidatePath('/');
@@ -328,6 +349,7 @@ export async function toggleProfileNew(id: number, isNew: boolean) {
 
 export async function toggleProfileVerified(id: number, isVerified: boolean) {
   try {
+    if (!(await isAdminRequest())) return ADMIN_UNAUTHORIZED;
     const db = getDb();
     await db.update(profiles).set({ isVerified }).where(eq(profiles.id, id));
     revalidatePath('/');
@@ -346,6 +368,7 @@ export async function updatePaymentStatus(
   paymentRef?: string
 ) {
   try {
+    if (!(await isAdminRequest())) return ADMIN_UNAUTHORIZED;
     const db = getDb();
     const updateData: Partial<Profile> = { paymentStatus };
     if (typeof paymentAmount === 'number') {
@@ -369,12 +392,13 @@ export async function updatePaymentStatus(
   }
 }
 
-// â”€â”€â”€ Admin: Create Profile directly â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ──── Admin: Create Profile directly ─────────────────────────────────────────
 
 export async function adminCreateProfile(formData: FormData): Promise<
   { success: true; profileId: number } | { success: false; error: string }
 > {
   try {
+    if (!(await isAdminRequest())) return ADMIN_UNAUTHORIZED;
     const name        = (formData.get('name')        as string)?.trim();
     const age         = parseInt(formData.get('age') as string, 10);
     const location    = (formData.get('location')    as string)?.trim();
@@ -494,13 +518,14 @@ export async function adminCreateProfile(formData: FormData): Promise<
   }
 }
 
-// â”€â”€â”€ Admin: Update Full Profile â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ──── Admin: Update Full Profile ─────────────────────────────────────────────
 
 export async function adminUpdateProfile(
   idOrFormData: number | string | FormData,
   maybeFormData?: FormData
 ): Promise<{ success: true } | { success: false; error: string }> {
   try {
+    if (!(await isAdminRequest())) return ADMIN_UNAUTHORIZED;
     let id: number;
     let formData: FormData;
 
@@ -656,10 +681,11 @@ export async function adminUpdateProfile(
   }
 }
 
-// â”€â”€â”€ Admin: Delete Profile â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ──── Admin: Delete Profile ──────────────────────────────────────────────────
 
 export async function deleteProfile(id: number): Promise<{ success: boolean; error?: string }> {
   try {
+    if (!(await isAdminRequest())) return ADMIN_UNAUTHORIZED;
     const db = getDb();
     await db.delete(profiles).where(eq(profiles.id, id));
     try {
@@ -675,4 +701,3 @@ export async function deleteProfile(id: number): Promise<{ success: boolean; err
     return { success: false, error: err instanceof Error ? err.message : String(err) };
   }
 }
-
