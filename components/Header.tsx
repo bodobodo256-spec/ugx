@@ -59,7 +59,7 @@ export default function Header() {
       >
         <div className="header-topbar">
           <div className="header-logo">
-            <Link href="/" title="Uganda Escorts Hub" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', textDecoration: 'none' }}>
+            <Link href="/" title="Uganda Escorts Hub" style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', textDecoration: 'none' }}>
               <Image src="/logo.png" alt="Uganda Escorts Hub Logo" width={38} height={38} style={{ borderRadius: '50%', flexShrink: 0 }} />
               <div className="logo-text">
                 <span className="logo-ug">Uganda</span>{' '}
@@ -101,6 +101,8 @@ export default function Header() {
             <li><Link href="/#all-section" className="nav-link">All Escorts</Link></li>
             <li><Link href="/#about" className="nav-link">About</Link></li>
             <li><Link href="/locations" className={`nav-link ${pathname === '/locations' || pathname.startsWith('/location/') ? 'active' : ''}`}>Locations</Link></li>
+            <li><Link href="/price-guide" className={`nav-link ${pathname === '/price-guide' ? 'active' : ''}`}>Prices</Link></li>
+            <li><Link href="/faq" className={`nav-link ${pathname === '/faq' ? 'active' : ''}`}>FAQ</Link></li>
           </ul>
         </nav>
       </header>
@@ -219,12 +221,18 @@ export default function Header() {
               </li>
               <li>
                 <Link
-                  href="/#faq"
-                  className={activeNav === 'faq' ? 'active' : undefined}
-                  onClick={() => {
-                    setActiveNav('faq');
-                    setIsDrawerOpen(false);
-                  }}
+                  href="/price-guide"
+                  className={pathname === '/price-guide' ? 'active' : undefined}
+                  onClick={() => setIsDrawerOpen(false)}
+                >
+                  <span>💰</span> Prices
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/faq"
+                  className={pathname === '/faq' ? 'active' : undefined}
+                  onClick={() => setIsDrawerOpen(false)}
                 >
                   <span>❓</span> FAQ
                 </Link>
