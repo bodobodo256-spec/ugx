@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getProfiles } from '@/app/actions/profiles';
 import ProfileCard from '@/components/ProfileCard';
-import { LOCATIONS } from '@/data/locations';
+import { LOCATIONS, KAMPALA_NEIGHBORHOODS } from '@/data/locations';
 import { getBaseUrl } from '@/lib/site';
 
 interface PageProps {
@@ -33,7 +33,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const description = `Find escorts in ${location.name}, Uganda. Browse verified ${location.name} escorts, Ugandan escorts, and hookup girls near you with real photos and direct WhatsApp or phone contact. Discreet, fast, 18+.`;
 
   return {
-    title,
+    // absolute: prevents layout title.template from appending the site name twice
+    title: { absolute: title },
     description,
     keywords: [
       `${location.name} escorts`,
@@ -147,6 +148,40 @@ export default async function LocationPage({ params }: PageProps) {
     numberOfItems: cityProfiles.length,
   };
 
+  // Per-city FAQ content (unique per city, targets long-tail questions)
+  const cityFaqs = [
+    {
+      q: `Are there escorts in ${location.name}, Uganda?`,
+      a: `Yes — Uganda Escorts Hub lists verified escorts and hookup girls in ${location.name}. ${cityProfiles.length > 0 ? `There ${cityProfiles.length === 1 ? 'is' : 'are'} currently ${cityProfiles.length} companion${cityProfiles.length === 1 ? '' : 's'} listed in ${location.name}` : `Companions serving ${location.name} are listed above`} — browse real photos and contact them directly via WhatsApp or phone (18+).`,
+    },
+    {
+      q: `How do I find escorts near me in ${location.name}?`,
+      a: `Use the profile listings above. Each ${location.name} escort profile shows her location within the city, availability status, photo count, and direct WhatsApp and call buttons. You can also search by name on the homepage.`,
+    },
+    {
+      q: `How much do ${location.name} escorts charge?`,
+      a: `Rates are set by each companion and agreed directly over WhatsApp or phone. VIP and Premium companions in ${location.name} typically charge more than Standard profiles. Always agree on the rate before meeting.`,
+    },
+    {
+      q: `Are ${location.name} escort profiles verified?`,
+      a: `Profiles marked VERIFIED on Uganda Escorts Hub have been reviewed by our admin team — photos, age (18+), and contact details are checked. New profiles without the badge may still be pending review.`,
+    },
+    {
+      q: `Can I register as an escort in ${location.name}?`,
+      a: `Yes. Registration is free — tap "Join as an Escort in ${location.name}" above, upload your photos, and your profile will appear publicly once approved by admin.`,
+    },
+  ];
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: cityFaqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  };
+
   return (
     <div className="page-wrapper">
       <script
@@ -156,6 +191,10 @@ export default async function LocationPage({ params }: PageProps) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
       <div className="content-wrapper" style={{ maxWidth: '1200px', margin: '0 auto', padding: '1rem' }}>
@@ -321,6 +360,70 @@ export default async function LocationPage({ params }: PageProps) {
             </div>
           )}
         </main>
+
+        {/* Per-city FAQ (matches FAQPage schema) */}
+        <section
+          style={{
+            background: 'var(--black-2, #141414)',
+            border: '1px solid rgba(255,255,255,0.06)',
+            borderRadius: '12px',
+            padding: '1.75rem',
+            marginBottom: '2rem',
+          }}
+        >
+          <h2 style={{ fontSize: '1.2rem', color: '#FFD600', marginBottom: '1rem', fontWeight: 800 }}>
+            {location.name} Escorts — Frequently Asked Questions
+          </h2>
+          {cityFaqs.map((f) => (
+            <details
+              key={f.q}
+              style={{ marginBottom: '0.75rem', background: 'rgba(255,255,255,0.03)', borderRadius: '8px', padding: '0.75rem 1rem', border: '1px solid rgba(255,255,255,0.06)' }}
+            >
+              <summary style={{ cursor: 'pointer', color: '#FFF', fontWeight: 700, fontSize: '0.95rem' }}>{f.q}</summary>
+              <p style={{ color: 'var(--gray-4, #b0b0b0)', lineHeight: 1.7, fontSize: '0.9rem', marginTop: '0.5rem', marginBottom: 0 }}>{f.a}</p>
+            </details>
+          ))}
+        </section>
+
+        {/* Kampala neighborhood pages (long-tail internal linking) */}
+        {location.slug === 'kampala' && (
+          <section
+            style={{
+              background: 'var(--black-2, #141414)',
+              border: '1px solid rgba(255,255,255,0.06)',
+              borderRadius: '12px',
+              padding: '1.75rem',
+              marginBottom: '2rem',
+            }}
+          >
+            <h2 style={{ fontSize: '1.15rem', color: '#FFF', marginBottom: '0.75rem', fontWeight: 700 }}>
+              Escorts in Kampala Neighborhoods
+            </h2>
+            <p style={{ color: 'var(--gray-4, #999)', fontSize: '0.88rem', marginBottom: '1rem', lineHeight: 1.6 }}>
+              Browse escorts by Kampala area — Kololo, Ntinda, Kisaasi, Makindye, Kabalagala and more.
+            </p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+              {KAMPALA_NEIGHBORHOODS.map((n) => (
+                <Link
+                  key={n.slug}
+                  href={`/location/kampala/${n.slug}`}
+                  style={{
+                    display: 'inline-block',
+                    padding: '0.35rem 0.8rem',
+                    borderRadius: '20px',
+                    background: 'rgba(255,255,255,0.04)',
+                    border: '1px solid rgba(255,255,255,0.1)',
+                    color: '#FFD600',
+                    fontSize: '0.82rem',
+                    textDecoration: 'none',
+                  }}
+                >
+                  {n.name} Escorts
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Other Cities Section for internal linking & crawler discovery */}
         <section

@@ -10,7 +10,7 @@ interface ProfilePageProps {
   params: Promise<{ id: string }>;
 }
 
-export const dynamic = 'force-dynamic';
+export const dynamic = 'force-dynamic'; // always fetch fresh data
 
 export async function generateMetadata({ params }: ProfilePageProps): Promise<Metadata> {
   const { id } = await params;
@@ -28,13 +28,14 @@ export async function generateMetadata({ params }: ProfilePageProps): Promise<Me
     };
   }
 
-  const title = `${profile.name} (${profile.age}) - ${profile.location}, Uganda | Uganda Escorts Hub`;
+  const title = `${profile.name} (${profile.age}) - ${profile.location}, Uganda`;
   const description = `${profile.name} is a verified ${profile.tier} adult companion in ${profile.location}, ${profile.city}. View photos, videos, and connect directly on WhatsApp & Phone.`;
   const photoUrl = profile.photoUrl || `${baseUrl}/logo.png`;
   const profilePath = `/profile/${profile.slug || profile.id}`;
 
   return {
-    title,
+    // absolute: prevents layout title.template from appending the site name twice
+    title: { absolute: title },
     description,
     alternates: {
       canonical: profilePath,
