@@ -108,8 +108,6 @@ export default async function NeighborhoodPage({ params }: PageProps) {
     name: `${hood.name} Escorts in Kampala`,
     description: `Verified ${hood.name} escorts and hookup girls in ${hood.name}, Kampala. Contact directly via WhatsApp or phone.`,
     url: pageUrl,
-    numberOfItem: hoodProfiles.length,
-    numberOfItemFix: undefined,
     numberOfItems: hoodProfiles.length,
   };
 
@@ -295,9 +293,9 @@ export default async function NeighborhoodPage({ params }: PageProps) {
 
         {/* Internal links to sibling neighborhoods (crawler discovery) */}
         <section style={{ background: 'var(--black-2, #141414)', border: '1px solid rgba(255,255,255,0.06)', borderRadius: '12px', padding: '1.75rem', marginBottom: '3rem' }}>
-          <2>{}</2> style={{ fontSize: '1.15rem', color: '#FFF', marginBottom: '1rem', fontWeight: 700 }}>
+          <h2 style={{ fontSize: '1.15rem', color: '#FFF', marginBottom: '1rem', fontWeight: 700 }}>
             Escorts in Other Kampala Neighborhoods
-          </2>
+          </h2>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
             {KAMPALA_NEIGHBORHOODS.filter((n) => n.slug !== hood.slug).map((n) => (
               <Link
