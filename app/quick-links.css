@@ -1,24 +1,37 @@
 /* ═══════════════════════════════════════════════════
    QUICK-LINK BUTTONS (mobile quick-links bar)
-   Home / VIP / Escorts / Spas / Locations
+   Home / VIP / Price / Spas / Locations
    ═══════════════════════════════════════════════════ */
 
+/* Center the button row */
+.mobile-quick-links ul {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+}
+
 .mobile-quick-links li a.ql-btn {
-  margin: 0.5rem 0.3rem;
-  padding: 0.4rem 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 0.9rem;
   border-radius: 999px;
   font-weight: 700;
   font-size: 0.8rem;
   line-height: 1.4;
-  color: #fff;
+  color: #111; /* black text on all buttons */
   border: 1px solid transparent;
   transition: all var(--transition);
 }
-.mobile-quick-links li a.ql-btn:hover { filter: brightness(1.2); color: #fff; }
+.mobile-quick-links li a.ql-btn:hover {
+  filter: brightness(1.1);
+  color: #111;
+}
 
 .ql-red    { background: #E63946; }
-.ql-yellow { background: #F5C400; color: #111; }
-.ql-yellow:hover { color: #111 !important; }
+.ql-yellow { background: #F5C400; }
 .ql-pink   { background: #E84A8A; }
 .ql-green  { background: #22C55E; }
 .ql-purple { background: #8E44AD; }
