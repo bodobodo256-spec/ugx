@@ -144,7 +144,7 @@ export default function Header() {
           <ul>
             <li><Link href="/" className="ql-btn ql-red">Home</Link></li>
             <li><Link href="/#vip-section" className="ql-btn ql-yellow">VIP</Link></li>
-            <li><Link href="/#all-section" className="ql-btn ql-pink">Escorts</Link></li>
+            <li><Link href="/price-guide" className="ql-btn ql-pink">Price</Link></li>
             <li><Link href="/?filter=spa" className="ql-btn ql-green">Spas</Link></li>
             <li><Link href="/locations" className="ql-btn ql-purple">Locations</Link></li>
           </ul>
