@@ -47,6 +47,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly',
       priority: 0.8,
     },
+    {
+      url: `${baseUrl}/vip`,
+      lastModified: new Date('2026-12-16T00:00:00Z'),
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/spas`,
+      lastModified: new Date('2026-12-16T00:00:00Z'),
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
   ];
 
   // Location pages for all Ugandan cities
