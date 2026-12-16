@@ -142,9 +142,11 @@ export default function Header() {
 
         <nav className="mobile-quick-links" aria-label="Quick links">
           <ul>
-            <li><Link href="/">Home</Link></li>
-            <li><Link href="/#vip-section">VIP</Link></li>
-            <li><Link href="/#all-section">Escorts</Link></li>
+            <li><Link href="/" className="ql-btn ql-red">Home</Link></li>
+            <li><Link href="/#vip-section" className="ql-btn ql-yellow">VIP</Link></li>
+            <li><Link href="/#all-section" className="ql-btn ql-pink">Escorts</Link></li>
+            <li><Link href="/?filter=spa" className="ql-btn ql-green">Spas</Link></li>
+            <li><Link href="/locations" className="ql-btn ql-purple">Locations</Link></li>
           </ul>
         </nav>
 
