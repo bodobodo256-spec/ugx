@@ -12,6 +12,10 @@
   white-space: nowrap;
 }
 
+/* Remove the lines bordering the quick-links section */
+.mobile-quick-links { border-top: none; }
+.mobile-header { border-bottom: none; }
+
 .mobile-quick-links li a.ql-btn {
   display: inline-flex;
   align-items: center;
