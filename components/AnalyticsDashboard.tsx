@@ -70,7 +70,30 @@ export default function AnalyticsDashboard() {
     try {
       const res = await fetch(`/api/admin/analytics?range=${r}`, { cache: 'no-store' });
       if (res.status === 401) {
-        setError('Session expired. Please refresh the page and unlock again.');
+        // Attempt a silent re-auth using the remembered passkey (same
+        // heal as the main dashboard), then retry once.
+        const storedKey = typeof window !== 'undefined' ? localStorage.getItem('ug_admin_key') : null;
+        if (storedKey) {
+          try {
+            const reauth = await fetch('/api/admin/auth', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ passkey: storedKey }),
+            });
+            if (reauth.ok) {
+              const retry = await fetch(`/api/admin/analytics?range=${r}`, { cache: 'no-store' });
+              if (retry.ok) {
+                const retryData = await retry.json();
+                setKpis(retryData.kpis);
+                setRows(retryData.breakdown || []);
+                return;
+              }
+            }
+          } catch {
+            // fall through to error
+          }
+        }
+        setError('Admin session expired. Refresh the page to log in again.');
         setKpis(null);
         setRows([]);
         return;
