@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════
    QUICK-LINK BUTTONS (mobile quick-links bar)
-   Home / VIP / Price / Spas / Locations
+   Home / VIP / Price / Spas / Locations / FAQ
    ═══════════════════════════════════════════════════ */
 
 /* Center the button row */
@@ -16,10 +16,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.45rem 0.9rem;
+  padding: 0.3rem 0.7rem;
   border-radius: 999px;
   font-weight: 700;
-  font-size: 0.8rem;
+  font-size: 0.72rem;
   line-height: 1.4;
   color: #111; /* black text on all buttons */
   border: 1px solid transparent;
@@ -35,3 +35,4 @@
 .ql-pink   { background: #E84A8A; }
 .ql-green  { background: #22C55E; }
 .ql-purple { background: #8E44AD; }
+.ql-blue   { background: #229ED9; }
