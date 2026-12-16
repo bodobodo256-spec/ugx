@@ -98,6 +98,8 @@ export default function Header() {
               </ul>
             </li>
             <li><Link href="/#vip-section" className="nav-link">VIP Escorts</Link></li>
+            <li><Link href="/vip" className={`nav-link ${pathname === '/vip' ? 'active' : ''}`}>VIP</Link></li>
+            <li><Link href="/spas" className={`nav-link ${pathname === '/spas' ? 'active' : ''}`}>Spas</Link></li>
             <li><Link href="/#all-section" className="nav-link">All Escorts</Link></li>
             <li><Link href="/#about" className="nav-link">About</Link></li>
             <li><Link href="/locations" className={`nav-link ${pathname === '/locations' || pathname.startsWith('/location/') ? 'active' : ''}`}>Locations</Link></li>
@@ -143,10 +145,11 @@ export default function Header() {
         <nav className="mobile-quick-links" aria-label="Quick links">
           <ul>
             <li><Link href="/" className="ql-btn ql-red">Home</Link></li>
-            <li><Link href="/#vip-section" className="ql-btn ql-yellow">VIP</Link></li>
+            <li><Link href="/vip" className="ql-btn ql-yellow">VIP</Link></li>
             <li><Link href="/price-guide" className="ql-btn ql-pink">Price</Link></li>
-            <li><Link href="/?filter=spa" className="ql-btn ql-green">Spas</Link></li>
+            <li><Link href="/spas" className="ql-btn ql-green">Spas</Link></li>
             <li><Link href="/locations" className="ql-btn ql-purple">Locations</Link></li>
+            <li><Link href="/faq" className="ql-btn ql-blue">FAQ</Link></li>
           </ul>
         </nav>
 
@@ -188,7 +191,7 @@ export default function Header() {
               </li>
               <li>
                 <Link
-                  href="/#vip-section"
+                  href="/vip"
                   className={activeNav === 'vip' ? 'active' : undefined}
                   onClick={() => {
                     setActiveNav('vip');
@@ -200,7 +203,7 @@ export default function Header() {
               </li>
               <li>
                 <Link
-                  href="/?filter=spa"
+                  href="/spas"
                   className={activeNav === 'spa' ? 'active' : undefined}
                   onClick={() => {
                     setActiveNav('spa');
