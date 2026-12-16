@@ -5,15 +5,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { type Profile } from '@/db/schema';
 import { LOCATIONS } from '@/data/locations';
-import {
-  toggleProfileApproval,
-  toggleProfileArchive,
-  toggleProfileVip,
-  toggleProfilePremium,
-  updatePaymentStatus,
-  deleteProfile,
-  getAdminProfiles,
-} from '@/app/actions/profiles';
+import { toggleProfileApproval, toggleProfileArchive, toggleProfileVip, toggleProfilePremium, updatePaymentStatus, deleteProfile, getAdminProfiles } from '@/app/actions/profiles';
+import AnalyticsDashboard from '@/components/AnalyticsDashboard';
 import '@/app/admin/admin.css';
 import '@/app/admin/edit.css';
 
@@ -21,7 +14,7 @@ interface AdminDashboardProps {
   initialProfiles: Profile[];
 }
 
-type AdminTab = 'all' | 'pending' | 'payments' | 'vip' | 'premium' | 'new' | 'archived';
+type AdminTab = 'all' | 'pending' | 'payments' | 'analytics' | 'vip' | 'premium' | 'new' | 'archived';
 
 export default function AdminDashboard({ initialProfiles }: AdminDashboardProps) {
   const router = useRouter();
@@ -469,6 +462,14 @@ export default function AdminDashboard({ initialProfiles }: AdminDashboardProps)
 
             <button
               type="button"
+              className={`admin-nav-tab ${activeTab === 'analytics' ? 'active' : ''}`}
+              onClick={() => setActiveTab('analytics')}
+            >
+              <span>📊 Analytics</span>
+            </button>
+
+            <button
+              type="button"
               className={`admin-nav-tab ${activeTab === 'payments' ? 'active' : ''}`}
               onClick={() => setActiveTab('payments')}
             >
@@ -480,7 +481,11 @@ export default function AdminDashboard({ initialProfiles }: AdminDashboardProps)
           </div>
         </nav>
 
+        {/* ══ ANALYTICS DASHBOARD ══ */}
+        {activeTab === 'analytics' && <AnalyticsDashboard />}
+
         {/* ══ SEARCH BAR & STATUS PILLS ══ */}
+        {activeTab !== 'analytics' && (
         <section className="admin-search-section">
           <div className="admin-search-row">
             <div className="admin-search-box">
@@ -579,9 +584,10 @@ export default function AdminDashboard({ initialProfiles }: AdminDashboardProps)
             </button>
           </div>
         </section>
+        )}
 
         {/* ══ 3-COLUMN COMPACT PROFILE CARDS GRID ══ */}
-        {filteredProfiles.length === 0 ? (
+        {activeTab !== 'analytics' && (filteredProfiles.length === 0 ? (
           <div
             style={{
               textAlign: 'center',
@@ -709,7 +715,7 @@ export default function AdminDashboard({ initialProfiles }: AdminDashboardProps)
                     {/* Archive / Restore */}
                     <button
                       type="button"
-                      className="icon-action-btn archive-btn"
+                      className={`icon-action-btn archive-btn`}
                       onClick={() => handleToggleArchive(p)}
                       disabled={isLoading}
                       title={p.isArchived ? 'Restore Profile to Active' : 'Archive Profile'}
@@ -721,7 +727,7 @@ export default function AdminDashboard({ initialProfiles }: AdminDashboardProps)
                     {/* Delete */}
                     <button
                       type="button"
-                      className="icon-action-btn delete-btn"
+                      className={`icon-action-btn delete-btn`}
                       onClick={() => handleDeleteProfile(p)}
                       disabled={isLoading}
                       title="Delete Profile Permanently"
@@ -734,7 +740,7 @@ export default function AdminDashboard({ initialProfiles }: AdminDashboardProps)
               );
             })}
           </div>
-        )}
+        ))}
 
         {/* ══ PAYMENT VERIFICATION MODAL ══ */}
         {paymentModalProfile && (
