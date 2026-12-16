@@ -102,8 +102,61 @@ export default function AdminDashboard({ initialProfiles }: AdminDashboardProps)
     setIsAuthenticated(false);
     if (typeof window !== 'undefined') {
       localStorage.removeItem('ug_admin_auth');
+      localStorage.removeItem('ug_admin_key');
     }
   };
+
+  // ── Session Heal ──
+  // The httpOnly cookie is the real server-side credential. If the browser
+  // still has a remembered login (localStorage) but the cookie is missing
+  // or expired (e.g. stale login from before a deploy, or 30-day expiry),
+  // silently re-authenticate to restore it. If the stored passkey no
+  // longer works, log out cleanly so the login form is shown instead of a
+  // broken "session expired" dashboard.
+  const [sessionReady, setSessionReady] = useState(false);
+
+  useEffect(() => {
+    if (!isAuthenticated) {
+      setSessionReady(true);
+      return;
+    }
+    let cancelled = false;
+    (async () => {
+      const storedKey = typeof window !== 'undefined' ? localStorage.getItem('ug_admin_key') : null;
+      if (!storedKey) {
+        // Remembered login but no passkey to heal with — clean logout.
+        setIsAuthenticated(false);
+        localStorage.removeItem('ug_admin_auth');
+        if (!cancelled) setSessionReady(true);
+        return;
+      }
+      try {
+        const res = await fetch('/api/admin/auth', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ passkey: storedKey }),
+        });
+        if (res.ok) {
+          // Cookie refreshed — session is healthy.
+        } else {
+          // Stored passkey is no longer valid (e.g. old passkey from the
+          // pre-hardening era) — clean logout so the user can log in fresh.
+          setIsAuthenticated(false);
+          localStorage.removeItem('ug_admin_auth');
+          localStorage.removeItem('ug_admin_key');
+        }
+      } catch {
+        // Network hiccup — keep the current state and let API calls
+        // surface any real problem.
+      } finally {
+        if (!cancelled) setSessionReady(true);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // ── Filtered Profiles ──
   const filteredProfiles = useMemo(() => {
@@ -299,7 +352,16 @@ export default function AdminDashboard({ initialProfiles }: AdminDashboardProps)
   };
 
   // ── Render Authentication Screen ──
-  if (!isAuthenticated) {
+  if (!isAuthenticated || !sessionReady) {
+    if (isAuthenticated && !sessionReady) {
+      // Healing session (re-authenticating stored passkey) — show a
+      // minimal loading state instead of the broken dashboard.
+      return (
+        <div className="admin-page" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <p style={{ color: '#a1a1aa', fontSize: '0.95rem' }}>Restoring admin session…</p>
+        </div>
+      );
+    }
     return (
       <div className="admin-page" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <div
