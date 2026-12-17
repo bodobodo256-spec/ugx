@@ -28,6 +28,7 @@
     "R2_PUBLIC_ID": "pub-69c390381fd247b6a79b2d9ad87415e9",
     "R2_ACCOUNT_ID": "75a566f7db81d6c9e2b0dbbcff7f4ca0",
     "R2_BUCKET_NAME": "ugx-bucket",
-    "R2_PUBLIC_URL": "https://pub-69c390381fd247b6a79b2d9ad87415e9.r2.dev"
+    "R2_PUBLIC_URL": "https://pub-69c390381fd247b6a79b2d9ad87415e9.r2.dev",
+    "NEXT_PUBLIC_POSTHOG_HOST": "https://us.i.posthog.com"
   }
 }
