@@ -1,0 +1,42 @@
+/* ═══════════════════════════════════════════════════
+   QUICK-LINK BUTTONS (mobile quick-links bar)
+   Home / VIP / Price / Spas / Locations / FAQ
+   ═══════════════════════════════════════════════════ */
+
+/* Center the button row */
+.mobile-quick-links ul {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+}
+
+/* Remove the lines bordering the quick-links section */
+.mobile-quick-links { border-top: none; }
+.mobile-header { border-bottom: none; }
+
+.mobile-quick-links li a.ql-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: #111; /* black text on all buttons */
+  border: 1px solid transparent;
+  transition: all var(--transition);
+}
+.mobile-quick-links li a.ql-btn:hover {
+  filter: brightness(1.1);
+  color: #111;
+}
+
+.ql-red    { background: #E63946; }
+.ql-yellow { background: #F5C400; }
+.ql-pink   { background: #E84A8A; }
+.ql-green  { background: #22C55E; }
+.ql-purple { background: #8E44AD; }
+.ql-blue   { background: #229ED9; }

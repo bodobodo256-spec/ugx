@@ -49,6 +49,8 @@ export default function Footer() {
               <h4>About</h4>
               <ul>
                 <li><Link href="/#about">About Us</Link></li>
+                <li><Link href="/faq">FAQ</Link></li>
+                <li><Link href="/price-guide">Price Guide</Link></li>
                 <li><Link href="/register">Join Platform</Link></li>
                 <li><Link href="/register">VIP Membership</Link></li>
               </ul>
@@ -71,7 +73,7 @@ export default function Footer() {
             style={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '0.5rem',
+              gap: '0.6rem',
               background: 'linear-gradient(135deg, #2AABEE 0%, #229ED9 100%)',
               color: '#FFF',
               fontWeight: 700,

@@ -9,7 +9,8 @@ export async function POST(req: NextRequest) {
 
     if (verifyAdminPasskey(passkey)) {
       const expectedPasskey = getAdminPasskey();
-      const response = NextResponse.json({ success: true, token: expectedPasskey });
+      // Never return the passkey in the body — the httpOnly cookie is the credential.
+      const response = NextResponse.json({ success: true });
       response.cookies.set('ug_admin_passkey', expectedPasskey, {
         httpOnly: true,
         sameSite: 'lax',

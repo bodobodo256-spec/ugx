@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter, Playfair_Display, Cinzel_Decorative } from 'next/font/google';
 import './globals.css';
+import './quick-links.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { getBaseUrl, SITE_CONFIG } from '@/lib/site';

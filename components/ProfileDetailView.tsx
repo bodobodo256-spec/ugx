@@ -7,6 +7,7 @@ import { type Profile } from '@/db/schema';
 import ProfileCard from '@/components/ProfileCard';
 import { toCitySlug, normalizeWhatsappNumber } from '@/lib/site';
 import { parseMediaUrls } from '@/lib/profile-utils';
+import { trackContactEvent } from '@/lib/track';
 
 interface ProfileDetailViewProps {
   profile: Profile;
@@ -66,6 +67,53 @@ export default function ProfileDetailView({ profile, relatedProfiles }: ProfileD
   const showShareToast = (msg: string) => {
     setShareToast(msg);
     setTimeout(() => setShareToast(null), 3000);
+  };
+
+  const isMobileDevice = () => {
+    if (typeof window === 'undefined' || !window.matchMedia) return true;
+    return window.matchMedia('(pointer: coarse)').matches;
+  };
+
+  const copyTextSilently = async (text: string): Promise<boolean> => {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch {
+      // fall through
+    }
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-999999px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch {
+      return false;
+    }
+  };
+
+  /** WhatsApp button: always logs 'whatsapp' (wa.me works on all devices). */
+  const handleDetailWhatsAppClick = () => {
+    trackContactEvent(profile.id, 'whatsapp', 'detail');
+  };
+
+  /** Call button: dials on mobile, copies number on desktop. */
+  const handleDetailCallClick = async (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (isMobileDevice()) {
+      trackContactEvent(profile.id, 'call', 'detail');
+      return;
+    }
+    e.preventDefault();
+    const copied = await copyTextSilently(profile.phone);
+    trackContactEvent(profile.id, 'copy_phone', 'detail');
+    showShareToast(copied ? `📞 Phone number copied: ${profile.phone}` : `📞 ${profile.phone}`);
   };
 
   const handleShareClick = async () => {
@@ -251,6 +299,7 @@ export default function ProfileDetailView({ profile, relatedProfiles }: ProfileD
                     target="_blank"
                     rel="noopener noreferrer"
                     className="detail-btn detail-btn-whatsapp"
+                    onClick={handleDetailWhatsAppClick}
                   >
                     <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
                       <path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.5L3 20.7l1.4-4.8A8.5 8.5 0 1 1 20.5 11.8Z"/>
@@ -262,6 +311,7 @@ export default function ProfileDetailView({ profile, relatedProfiles }: ProfileD
                   <a
                     href={`tel:${profile.phone}`}
                     className="detail-btn detail-btn-call"
+                    onClick={handleDetailCallClick}
                   >
                     <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
                       <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2.1Z"/>

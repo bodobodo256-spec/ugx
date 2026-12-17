@@ -33,3 +33,23 @@ export const profiles = sqliteTable('profiles', {
 
 export type Profile    = typeof profiles.$inferSelect;
 export type NewProfile = typeof profiles.$inferInsert;
+
+/**
+ * Contact click events (WhatsApp / Call / phone copy) — used by the
+ * admin Analytics dashboard to measure per-escort performance.
+ * Table is created at runtime by ensureContactEventsTable() (see
+ * lib/contact-events.ts) because the runtime auto-migration shim
+ * is this project's source of truth for D1 DDL.
+ */
+export const contactEvents = sqliteTable('contact_events', {
+  id:        integer('id').primaryKey({ autoIncrement: true }),
+  profileId: integer('profile_id').notNull(),
+  action:    text('action').notNull(), // 'whatsapp' | 'call' | 'copy_phone'
+  source:    text('source').notNull(), // 'card' | 'detail'
+  page:      text('page'),
+  device:    text('device'), // 'mobile' | 'desktop'
+  userAgent: text('user_agent'),
+  createdAt: text('created_at').notNull().$defaultFn(() => new Date().toISOString()),
+});
+
+export type ContactEvent = typeof contactEvents.$inferSelect;

@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { type Profile } from '@/db/schema';
 import { normalizeWhatsappNumber } from '@/lib/site';
+import TrackedContactButtons from '@/components/TrackedContactButtons';
 
 interface ProfileCardProps {
   profile: Profile;
@@ -70,32 +71,11 @@ export default function ProfileCard({ profile, priority = false }: ProfileCardPr
         </Link>
 
         {/* ── Action Buttons: Red Call Button & Green WhatsApp Button ── */}
-        <div className="card-actions">
-          <a
-            className="card-action action-call"
-            href={`tel:${profile.phone}`}
-            aria-label={`Call ${profile.name}`}
-          >
-            <svg className="action-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2.1Z"/>
-            </svg>
-            <span>Call</span>
-          </a>
-
-          <a
-            className="card-action action-whatsapp"
-            href={`https://wa.me/${normalizeWhatsappNumber(profile.whatsapp)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`WhatsApp ${profile.name}`}
-          >
-            <svg className="action-icon action-icon-wa" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.5L3 20.7l1.4-4.8A8.5 8.5 0 1 1 20.5 11.8Z"/>
-              <path d="M8.2 7.5c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.8 2c.1.3.1.5-.1.7l-.6.8c-.2.2-.1.4 0 .6.5 1 1.3 1.8 2.3 2.3.2.1.4.2.6 0l.9-1c.2-.2.4-.2.7-.1l1.9.9c.3.1.4.3.4.5 0 .3-.2 1.5-.8 2-.5.5-1.2.7-2 .7-1.2 0-3-.7-4.8-2.3-2.1-1.9-3.4-4.3-3.4-5.7 0-.7.2-1.1.4-1.4Z"/>
-            </svg>
-            <span>WhatsApp</span>
-          </a>
-        </div>
+        <TrackedContactButtons
+          profileId={profile.id}
+          phone={profile.phone}
+          whatsappUrl={`https://wa.me/${normalizeWhatsappNumber(profile.whatsapp)}`}
+        />
       </div>
     </article>
   );

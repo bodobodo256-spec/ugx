@@ -59,7 +59,7 @@ export default function Header() {
       >
         <div className="header-topbar">
           <div className="header-logo">
-            <Link href="/" title="Uganda Escorts Hub" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', textDecoration: 'none' }}>
+            <Link href="/" title="Uganda Escorts Hub" style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', textDecoration: 'none' }}>
               <Image src="/logo.png" alt="Uganda Escorts Hub Logo" width={38} height={38} style={{ borderRadius: '50%', flexShrink: 0 }} />
               <div className="logo-text">
                 <span className="logo-ug">Uganda</span>{' '}
@@ -98,9 +98,13 @@ export default function Header() {
               </ul>
             </li>
             <li><Link href="/#vip-section" className="nav-link">VIP Escorts</Link></li>
+            <li><Link href="/vip" className={`nav-link ${pathname === '/vip' ? 'active' : ''}`}>VIP</Link></li>
+            <li><Link href="/spas" className={`nav-link ${pathname === '/spas' ? 'active' : ''}`}>Spas</Link></li>
             <li><Link href="/#all-section" className="nav-link">All Escorts</Link></li>
             <li><Link href="/#about" className="nav-link">About</Link></li>
             <li><Link href="/locations" className={`nav-link ${pathname === '/locations' || pathname.startsWith('/location/') ? 'active' : ''}`}>Locations</Link></li>
+            <li><Link href="/price-guide" className={`nav-link ${pathname === '/price-guide' ? 'active' : ''}`}>Prices</Link></li>
+            <li><Link href="/faq" className={`nav-link ${pathname === '/faq' ? 'active' : ''}`}>FAQ</Link></li>
           </ul>
         </nav>
       </header>
@@ -140,9 +144,11 @@ export default function Header() {
 
         <nav className="mobile-quick-links" aria-label="Quick links">
           <ul>
-            <li><Link href="/">Home</Link></li>
-            <li><Link href="/#vip-section">VIP</Link></li>
-            <li><Link href="/#all-section">Escorts</Link></li>
+            <li><Link href="/" className="ql-btn ql-red">Home</Link></li>
+            <li><Link href="/vip" className="ql-btn ql-yellow">VIP</Link></li>
+            <li><Link href="/price-guide" className="ql-btn ql-blue">Price</Link></li>
+            <li><Link href="/spas" className="ql-btn ql-green">Spas</Link></li>
+            <li><Link href="/locations" className="ql-btn ql-purple">Locations</Link></li>
           </ul>
         </nav>
 
@@ -184,7 +190,7 @@ export default function Header() {
               </li>
               <li>
                 <Link
-                  href="/#vip-section"
+                  href="/vip"
                   className={activeNav === 'vip' ? 'active' : undefined}
                   onClick={() => {
                     setActiveNav('vip');
@@ -196,7 +202,7 @@ export default function Header() {
               </li>
               <li>
                 <Link
-                  href="/?filter=spa"
+                  href="/spas"
                   className={activeNav === 'spa' ? 'active' : undefined}
                   onClick={() => {
                     setActiveNav('spa');
@@ -219,12 +225,18 @@ export default function Header() {
               </li>
               <li>
                 <Link
-                  href="/#faq"
-                  className={activeNav === 'faq' ? 'active' : undefined}
-                  onClick={() => {
-                    setActiveNav('faq');
-                    setIsDrawerOpen(false);
-                  }}
+                  href="/price-guide"
+                  className={pathname === '/price-guide' ? 'active' : undefined}
+                  onClick={() => setIsDrawerOpen(false)}
+                >
+                  <span>💰</span> Prices
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/faq"
+                  className={pathname === '/faq' ? 'active' : undefined}
+                  onClick={() => setIsDrawerOpen(false)}
                 >
                   <span>❓</span> FAQ
                 </Link>
